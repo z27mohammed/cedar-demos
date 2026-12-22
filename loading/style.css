@@ -1,0 +1,56 @@
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/BarlowCondensed-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/BarlowCondensed-700.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Alexandria"; src: url(fonts/Alexandria-ar.woff2) format("woff2"); font-weight: 100 900; size-adjust: 80%; }
+
+:root {
+  --accent: #f2b441;
+  --sign: #14524a;          /* highway sign */
+  --paint: #f4f1e4;         /* reflective white */
+  --ink: #14181a;
+  font-size: clamp(7px, min(1.48vh, .95vw), 34px);   /* 16 px at 1920 x 1080, grows with the screen */
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #14181a; color: var(--paint); font: 500 1.5rem/1.3 "Barlow Condensed", "Alexandria", sans-serif; user-select: none; transition: opacity .85s ease; }
+body.done { opacity: 0; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* two signs on a gantry that comes in from the edge of the screen */
+.gantry { position: fixed; top: 0; inset-inline-start: 5rem; display: flex; gap: 2.5rem; align-items: flex-start; padding-top: 6.5rem; }
+.gantry::before { content: ""; position: absolute; top: 3.4rem; inset-inline: -5rem -3rem; height: 1rem; background: repeating-linear-gradient(90deg, #a9b3ad 0 2.6rem, #8d9892 2.6rem 2.9rem); border-block: .2rem solid #5d6964; }
+.sign { position: relative; background: var(--sign); border: .3rem solid var(--paint); border-radius: .9rem; outline: .35rem solid var(--sign); padding: 1.3rem 2rem 1.4rem; }
+.sign::before { content: ""; position: absolute; top: -2.9rem; inset-inline: 22%; height: 2.6rem; border-inline: .55rem solid #8d9892; }
+.main { min-width: 22rem; max-width: 46rem; }
+.sign h1 { font: 700 4.6rem/1 "Barlow Condensed", "Alexandria", sans-serif; overflow-wrap: anywhere; }
+[dir="rtl"] .sign h1 { line-height: 1.2; }
+.sign p { font-size: 1.75rem; }
+[dir="rtl"] .sign p { line-height: 1.45; }
+.main p { margin-top: .5rem; }
+.tab { position: absolute; bottom: 100%; inset-inline-end: 1.2rem; z-index: 1; margin-bottom: .05rem; padding: .15rem 1rem .1rem; background: var(--paint); color: var(--sign); border-radius: .5rem .5rem 0 0; font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.tip { width: 34rem; min-height: 9.4rem; display: grid; align-items: center; background: var(--paint); border-color: var(--ink); outline-color: var(--paint); color: var(--ink); }
+.tip p { transition: opacity .3s; }
+.tip.swap p { opacity: 0; }
+
+footer { text-shadow: 0 .1rem 0 rgba(10, 16, 18, .55); }
+.score { grid-row: 3; grid-column: 1 / -1; justify-self: start; display: flex; gap: .7rem; align-items: baseline; }
+.score dt { opacity: .85; }
+.score dd { font-weight: 700; font-size: 1.9rem; min-width: 5.4rem; margin-inline-end: 1.6rem; font-variant-numeric: tabular-nums; }
+.score dt:first-child + dd { color: var(--accent); }
+
+footer { position: fixed; inset: auto 5rem 2.6rem; display: grid; grid-template-columns: 1fr auto auto; gap: .9rem 2rem; align-items: center; }
+.who { display: flex; gap: 1.6rem; align-items: baseline; min-width: 0; }
+.who strong { font-size: 2.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who span { opacity: .9; }
+.hint { grid-column: 2; }
+.dist { grid-column: 3; justify-self: end; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+.dist strong { color: var(--accent); }
+.route { grid-column: 1 / -1; grid-row: 2; position: relative; height: .55rem; background: rgba(244, 241, 228, .28); border-radius: .3rem; }
+.route i { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: var(--accent); border-radius: inherit; }
+.route b { position: absolute; top: 50%; inset-inline-start: 0; width: 1.5rem; height: 1.5rem; margin-inline-start: -.75rem; transform: translateY(-50%) rotate(45deg); background: var(--accent); border: .28rem solid var(--ink); border-radius: .3rem; }
+footer button { grid-column: 3; grid-row: 1; justify-self: end; font: inherit; font-weight: 700; color: var(--ink); background: var(--accent); border: 0; border-radius: .5rem; padding: .35rem 1rem; cursor: pointer; text-shadow: none; }
+footer button:hover { background: var(--paint); }
+footer button:focus-visible { outline: .25rem solid var(--paint); outline-offset: .2rem; }
+.dist { grid-row: 3; grid-column: 1 / -1; justify-self: end; margin-top: .1rem; }
+.who { grid-row: 1; }
+@media (prefers-reduced-motion: reduce) { .tip p, body { transition-duration: .01s; } }

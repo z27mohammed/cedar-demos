@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cdr_loading demo: a FiveM loading screen you can play</title>
+<meta name="description" content="Free, open source FiveM loading screen with a small driving game. Try it in your browser.">
+<link rel="stylesheet" href="style.css">
+<body>
+<style>@media (max-aspect-ratio: 1/1) { .tip, .who { display: none !important; } footer { grid-template-columns: 1fr auto; } .hint { grid-column: 1; } }</style>
+<script>(()=>{const L={"en": {"hello": "Hi %s", "online": "%s / %s online", "left": "%s km", "arrived": "Arriving", "hop": "Click or press Space to hop. Hold to go higher.", "streak": "Clean drive", "best": "Best", "metres": "%s m", "mute": "Sound off", "unmute": "Sound on", "progress": "Loading"}, "it": {"hello": "Ciao %s", "online": "%s / %s online", "left": "%s km", "arrived": "Arrivo", "hop": "Clicca o premi Spazio per saltare. Tieni premuto per andare più in alto.", "streak": "Guida pulita", "best": "Record", "metres": "%s m", "mute": "Audio spento", "unmute": "Audio acceso", "progress": "Caricamento"}, "ar": {"hello": "أهلاً %s", "online": "%s / %s متصل", "left": "%s كم", "arrived": "وصول", "hop": "انقر أو اضغط المسافة للقفز. استمر بالضغط لتقفز أعلى.", "streak": "قيادة نظيفة", "best": "أفضل نتيجة", "metres": "%s م", "mute": "الصوت مغلق", "unmute": "الصوت مفعّل", "progress": "جارٍ التحميل"}},X={"en": ["Cedar Scripts", "A loading screen you can play", ["Your rules and tips go on this sign.", "Free and open source: github.com/z27mohammed/cdr_loading"], "you"], "it": ["Cedar Scripts", "Una schermata di caricamento da giocare", ["Qui vanno le tue regole e i tuoi consigli.", "Gratis e open source: github.com/z27mohammed/cdr_loading"], "a te"], "ar": ["Cedar Scripts", "شاشة تحميل يمكنك اللعب بها", ["هنا تظهر قوانين سيرفرك ونصائحه.", "مجاني ومفتوح المصدر: github.com/z27mohammed/cdr_loading"], "بك"]},w=new URLSearchParams(location.search).get('lang')||(navigator.language||'en').slice(0,2),l=L[w]?w:'en',x=X[l];window.nuiHandoverData={lang:l,strings:L[l],serverName:x[0],slogan:x[1],city:'Los Santos',discord:'discord.gg/N7MJxzhPAS',tips:x[2],tipSeconds:8,accent:'#f2b441',game:true,sounds:true,music:'',player:x[3],online:31,slots:64};let f=0;setInterval(()=>{f=Math.min(1,f+.011);postMessage({eventName:'loadProgress',loadFraction:f},'*')},700)})()</script>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="gantry">
+  <div class="sign main"><span class="tab" id="online" hidden></span><h1 id="server"></h1><p id="slogan"></p></div>
+  <div class="sign tip" id="tipSign" hidden><p id="tip"></p></div>
+</header>
+
+<footer>
+  <p class="who"><strong id="hello"></strong><span id="discord" dir="ltr"></span></p>
+  <p class="hint" id="hint" hidden></p>
+  <button id="mute" type="button" hidden></button>
+  <div class="route" id="route" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i><b id="pin"></b></div>
+  <dl class="score" id="score" hidden><dt id="lStreak"></dt><dd id="streak">0</dd><dt id="lBest"></dt><dd id="best">0</dd></dl>
+  <p class="dist"><span id="city"></span> <strong id="km"></strong></p>
+</footer>
+
+<script src="scene.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>

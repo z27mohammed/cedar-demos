@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script fotocamera per FiveM con lavoro da fotografo: la demo di Paparazzi</title>
+<meta name="description" content="Segui una soffiata, trova la celebrità, metti a fuoco e cogli il momento. Poi vendi le foto. Parte dello script FiveM per Qbox, QBCore ed ESX.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/paparazzi/it/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/paparazzi/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/paparazzi/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/paparazzi/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/paparazzi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Script fotocamera per FiveM con lavoro da fotografo: la demo di Paparazzi">
+<meta property="og:description" content="Segui una soffiata, trova la celebrità, metti a fuoco e cogli il momento. Poi vendi le foto. Parte dello script FiveM per Qbox, QBCore ed ESX.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/paparazzi/it/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/paparazzi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il mirino di Paparazzi su un molo disegnato al tramonto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#17152a">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Vai al testo</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demo"><a href="../../hud-pro/it/">HUD Pro</a><a href="../../ui/it/">Cedar UI</a><a href="../../arcade/?lang=it">Arcade</a><a href="../../excavation/it/">Excavation</a><a href="../../paparazzi/it/" aria-current="page">Paparazzi</a><a href="../../busking/it/">Busking</a><a href="../../loading/?lang=it">Caricamento</a></nav><nav class="s-langs" aria-label="Lingua"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/" aria-current="true">Italiano</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" tabindex="-1"></canvas><div id="vf" class="hidden">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="grid3"></div>
+    <div id="af"><span></span></div>
+    <div id="target"><b id="t-score"></b></div>
+    <div class="vf-top">
+      <span class="rec">&#9679;</span>
+      <span id="vf-mm">35mm</span>
+      <span id="vf-tele" class="hidden" data-i18n="tele">TELE</span>
+      <span id="vf-moment" class="hidden"></span>
+    </div>
+    <div class="vf-bottom">
+      <div class="zoom"><span data-i18n="zoom">Zoom</span><div class="bar"><div id="vf-zoom"></div></div></div>
+      <div class="zoom"><span data-i18n="focus">Focus</span><div class="bar"><div id="vf-focus"></div></div></div>
+      <div id="vf-left"></div>
+    </div>
+    <div class="vf-help" data-i18n="vf_help"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="flash"></div>
+  </div>
+
+  
+  <div id="board" class="win hidden">
+    <header>
+      <div>
+        <div class="title" data-i18n="board_title">Tips board</div>
+        <div class="sub" id="b-sub"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div class="repbar"><div id="b-rep"></div></div>
+    <div class="stats" id="b-stats"></div>
+    <div id="leads"></div>
+  </div>
+
+  
+  <div id="gallery" class="win hidden">
+    <header>
+      <div>
+        <div class="title" id="g-title"></div>
+        <div class="sub" id="g-sub"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div id="photos"></div>
+    <footer>
+      <label class="chk"><input type="checkbox" id="g-all"> <span data-i18n="select_all">Select all</span></label>
+      <div class="sp"></div>
+      <span id="g-total"></span>
+      <button class="btn ghost" id="g-del" data-i18n="delete">Delete</button>
+      <button class="btn" id="g-sell"></button>
+    </footer>
+  </div>
+
+  
+  <section id="intro" class="paper"><h2>Come funziona</h2><ol><li>Trova la celebrità. Un cerchio segna il volto.</li><li>Ingrandisci, tieni il fuoco e aspetta che ti guardi.</li><li>Quando compare un momento, scatta. Dodici scatti per scena.</li><li>Vendi le foto. Gli scandali valgono il doppio dal compratore anonimo.</li></ol><div class="acts"><button type="button" class="b" id="start">Inizia sul molo</button><button type="button" class="b soft" id="open-board">Bacheca soffiate</button><button type="button" class="b soft" id="open-gallery" hidden>Galleria</button></div></section>
+<div class="trade"><button type="button" class="b" id="to-buyer" hidden>Vai dal compratore anonimo</button><button type="button" class="b" id="to-desk" hidden>Torna in redazione</button></div><p id="tell" role="status"></p><p id="coach" aria-live="polite" hidden></p></div>
+<div class="dock"><p>Funziona con mouse, tastiera (frecce, più e meno, F, Spazio) e tocco (trascina, pizzica, pulsanti).</p><div class="cam" role="group" aria-label="Fotocamera"><button type="button" data-cam="out" aria-label="Riduci">&minus;</button><button type="button" data-cam="in" aria-label="Ingrandisci">+</button><button type="button" data-cam="focus">Fuoco<kbd>F</kbd></button><button type="button" data-cam="shoot">Scatta<kbd>Space</kbd></button><button type="button" data-cam="leave">Esci<kbd>X</kbd></button></div><a href="https://cedarscripts.gumroad.com/l/cdr-paparazzi">Vai a Paparazzi</a></div>
+</div>
+<main id="text" class="s-text" tabindex="-1"><h1>Cogli il momento, poi trova chi lo compra</h1><p class="lead">Il mirino, la bacheca e la galleria sono la vera interfaccia dello script. Il molo, il caffè e le persone sono disegnati per questa pagina. Su un server le celebrità camminano nel mondo di gioco e le foto compaiono in galleria come stampe disegnate, proprio come qui.</p>
+<div class="pair"><section><h2>In questa demo</h2><ul><li>Due celebrità su dodici e due scene</li><li>Punteggi e prezzi con le regole dello script: inquadratura, dimensione, volto, fuoco, momento, prima vendita</li><li>Bacheca, galleria, redazione e compratore anonimo</li></ul></section><section><h2>Solo nella versione completa</h2><ul><li>Altre dieci celebrità, otto luoghi e nove tipi di scena</li><li>Guardie del corpo che avvertono e spingono, celebrità che se ne vanno, segnalazioni alla polizia per proprietà private e scandali</li><li>Teleobiettivo, squadre che dividono i guadagni, cinque livelli e la prima pagina della settimana</li></ul><a class="b" href="https://cedarscripts.gumroad.com/l/cdr-paparazzi">Vai a Paparazzi</a></section></div>
+<p>Funziona con Qbox, QBCore ed ESX. Inglese, italiano e arabo.</p><p>Domande? Scrivici su Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></main>
+<script type="application/json" id="strings">{"ui":{"title":"Paparazzi","desk_label":"Redazione LS Gossip","celeb_fled":"Ti sei avvicinato troppo. La celebrità se ne va.","board_title":"Bacheca soffiate","board_sub":"Soffiate fresche dalle nostre fonti. Scegline una, trova la celebrità, scatta.","board_desc":"Guarda chi è in giro stasera","follow":"Segui","following":"In corso","locked":"Bloccato","live":"In scena","expires":"Scade","close":"Chiudi","level":"Livello","sd":"Scheda SD","sold":"Foto vendute","earned":"Guadagnato","crew":"Squadra","gallery_title":"Galleria","gallery_desc":"Rivedi e vendi i tuoi scatti","gallery_empty":"Ancora nessuna foto. Prendi una soffiata dalla bacheca.","sell_desk":"Vendi alla redazione","sell_buyer":"Vendi al compratore","delete":"Elimina","select_all":"Seleziona tutto","total":"Totale","score":"Punteggio","moment":"Momento","scandal":"Scandalo","exclusive_hint":"la prima vendita di una soffiata vale +50%","buyer_title":"Compratore anonimo","buyer_sub":"Solo scatti scandalo. Il doppio dei soldi, ma la voce gira.","buyer_greet":"Hai qualcosa di succoso? Fammi vedere.","no_subject":"Nessun soggetto inquadrato","shots_left":"%s scatti rimasti per questa scena","focus":"Fuoco","zoom":"Zoom","vf_help":"Sinistro scatta · Destro tieni il fuoco · Rotella zoom · X / Esc esci","private":"Proprietà privata","tier_A":"Serie A","tier_B":"Serie B","tier_C":"Serie C","unlock_at":"Livello %s","no_leads":"Serata tranquilla. Nuove soffiate arrivano ogni pochi minuti.","min":"min","photo_saved":"Salvata","m_wave":"Saluto","m_kiss":"Bacio segreto","m_stumble":"Inciampo","m_shove":"Spintone","m_envelope":"Busta","m_tantrum":"Sfuriata","moment_now":"MOMENTO","tele":"TELE","battery":"Batteria","not_sellable":"Invendibile","lead_set":"%s è stata vista vicino a %s. Controlla la zona segnata.","private_warn":"Proprietà privata: la sicurezza chiama la polizia.","sold_desk":"Vendute %s foto per %s","sold_buyer":"Il compratore ha preso %s foto per %s. Stai alla larga.","price":"Prezzo","bought":"Acquistato: %s","accept":"Unisciti","decline":"No grazie","scene_over":"La celebrità se n'è andata. Torna in redazione per una nuova soffiata.","e_error":"Qualcosa è andato storto","e_no_lead":"Quella soffiata non è più valida","e_tier_locked":"La tua reputazione è troppo bassa per questa celebrità","e_too_far":"Devi essere più vicino","e_need_camera":"Ti serve una fotocamera","e_cooldown":"La fotocamera sta ancora salvando","e_sd_scene_full":"Basta scatti di questa scena","e_sd_full":"Scheda SD piena: vendi o elimina foto","e_bad":"Scatto mosso, scartato","e_no_scene":"Ancora nessuno da fotografare qui","e_nothing_sold":"Nessuna foto vendibile selezionata","e_level_locked":"Il tuo livello è troppo basso","e_already_have":"Ne hai già uno","e_no_money":"Soldi insufficienti","e_inventory_full":"Inventario pieno","e_bad_target":"Giocatore non valido","e_target_busy":"Quel giocatore è già in una squadra","e_not_leader":"Solo il capo squadra può invitare","e_crew_full":"La squadra è al completo","e_no_player":"Nessuno abbastanza vicino","e_invite_expired":"L'invito è scaduto","note_mina_sol":"cantante pop da un solo successo","note_rex_dunmore":"attore di soap opera","note_ivy_castell":"chef televisiva","note_nadia_amar":"superstar del pop"},"page":{"pier":"Il molo","cafe":"Terrazza del caffè","locked":"Versione completa","left":"Hai messo via la fotocamera.","help":"Clic: scatta. Tasto destro o F: tieni il fuoco. Rotella: zoom. X: esci","h":"Come funziona","board":"Bacheca soffiate","gallery":"Galleria","buyer":"Vai dal compratore anonimo","desk":"Torna in redazione","shoot":"Scatta","focus":"Fuoco","in":"Ingrandisci","out":"Riduci","leave":"Esci","camera":"Fotocamera","buy":"Vai a Paparazzi","dock":"Funziona con mouse, tastiera (frecce, più e meno, F, Spazio) e tocco (trascina, pizzica, pulsanti).","begin":"Inizia sul molo","coach":{"find":"Guardati intorno finché vedi la celebrità.","zoom":"Il cerchio segna la celebrità. Ingrandisci.","centre":"Porta la celebrità al centro.","focus":"Tieni il fuoco.","wait":"Aspetta che ti guardi.","shoot":"Ora scatta!"}}}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

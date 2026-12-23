@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FiveM treasure hunt and digging script: play the Excavation demo</title>
+<meta name="description" content="Survey, dig and brush, then clean your find in the restoration lab and fill the catalogue. Part of the FiveM script for Qbox, QBCore and ESX.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/excavation/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/excavation/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/excavation/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/excavation/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/excavation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FiveM treasure hunt and digging script: play the Excavation demo">
+<meta property="og:description" content="Survey, dig and brush, then clean your find in the restoration lab and fill the catalogue. Part of the FiveM script for Qbox, QBCore and ESX.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/excavation/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/excavation/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A drawn dig site with nine cells and a notebook of finds">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/demo.css">
+<meta name="theme-color" content="#38281c">
+<script>{const l=new URLSearchParams(location.search).get('lang');if(l==='it'||l==='ar')location.replace(l+'/')}</script>
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Skip to the text</a><header class="s-top"><a class="s-brand" href="../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demos"><a href="../hud-pro/">HUD Pro</a><a href="../ui/">Cedar UI</a><a href="../arcade/">Arcade</a><a href="../excavation/" aria-current="page">Excavation</a><a href="../paparazzi/">Paparazzi</a><a href="../busking/">Busking</a><a href="../loading/">Loading screen</a></nav><nav class="s-langs" aria-label="Language"><a lang="en" hreflang="en" href="./" aria-current="true">English</a><a lang="it" hreflang="it" href="it/">Italiano</a><a lang="ar" hreflang="ar" href="ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><div class="field"><div class="pit"><p id="note" role="status"></p><div id="dig" role="group" aria-label="Dig site"></div></div>
+<aside class="paper book"><header><span id="rank"></span><span id="money" aria-label="Money"></span></header><h3>Dig permit</h3><div class="sites" role="radiogroup" aria-label="Dig permit"><button type="button" role="radio" data-col="fossils">Fossils</button><button type="button" role="radio" data-col="goldrush">Gold Rush 1849</button><a class="lockd" href="https://cedarscripts.gumroad.com/l/cdr-excavation">Shipwreck Relics, The Lost Mediterranean Collection: full version</a></div>
+<h3>Your finds</h3><ul id="bag"></ul><div class="acts"><button type="button" class="b soft" id="shards" hidden></button><button type="button" class="b" id="book">Catalogue</button><button type="button" class="b soft" id="new">New site</button></div></aside></div>
+<div id="brush" class="paper" hidden><div><b></b><i></i></div><span></span><button type="button" class="b">Brush</button></div><div id="catalog" class="win hidden">
+    <header>
+      <div>
+        <div class="title" data-i18n="catalog">Catalogue</div>
+        <div class="sub" id="cat-sub"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div class="repbar"><div id="rep-fill"></div></div>
+    <div id="cols"></div>
+  </div>
+
+  <div id="restore" class="win hidden">
+    <header>
+      <div>
+        <div class="title" data-i18n="restore_title">Restoration lab</div>
+        <div class="sub" data-i18n="restore_hint"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div class="lab">
+      <div class="plate" id="plate">
+        <div class="relic" id="relic"><div id="relic-art"></div><span id="relic-name"></span></div>
+        <canvas id="dirt" tabindex="0" role="img" width="520" height="320"></canvas>
+      </div>
+      <div class="labbar">
+        <span data-i18n="cleaned">Cleaned</span>
+        <div class="meter"><div id="clean-fill"></div></div>
+        <b id="clean-pct">0%</b>
+        <b id="timer"></b>
+      </div>
+    </div>
+  </div></div>
+<div class="dock"><p>Click or tap a cell three times: survey, dig, brush. With the keyboard: arrow keys and Enter. In the lab, rub the dirt off with the mouse, a finger or the arrow keys.</p><a href="https://cedarscripts.gumroad.com/l/cdr-excavation">Get Excavation</a></div>
+</div>
+<main id="text" class="s-text" tabindex="-1"><h1>Dig up something worth keeping</h1><p class="lead">The restoration lab and the catalogue are the real interface of the script. The dig site is drawn for this page: on a server the player stands on it, uses a probe, a shovel and a brush, and up to four people dig together.</p>
+<div class="pair"><section><h2>In this demo</h2><ul><li>Two of four collections: Fossils and Gold Rush 1849, 14 finds</li><li>The same odds, conditions and prices as the default config</li><li>Restoration lab, catalogue, sale to the museum and ranks</li></ul></section><section><h2>Only in the full version</h2><ul><li>Two more collections with 14 finds: Shipwreck Relics and The Lost Mediterranean Collection</li><li>Eight dig sites, crews of up to four, permits and tools as items</li><li>Digging without a permit, a fence who asks no questions, and a police alert that may follow</li></ul><a class="b" href="https://cedarscripts.gumroad.com/l/cdr-excavation">Get Excavation</a></section></div>
+<p>Works with Qbox, QBCore and ESX. English, Italian and Arabic.</p><p>Questions? Ask us on Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></main>
+<script type="application/json" id="strings">{"ui":{"title":"Excavation","error":"Something went wrong.","condition":"Condition","documented":"Documented","no_papers":"No papers","r_common":"Common","r_uncommon":"Uncommon","r_rare":"Rare","r_epic":"Epic","r_legendary":"Legendary","tier":"Rank","tier_1":"Volunteer","tier_2":"Field Assistant","tier_3":"Archaeologist","tier_4":"Curator","tier_up":"Promotion! You are now: %s","rep":"Reputation","finds":"Finds","rep_line":"Reputation %s · %s finds","c_fossils":"Fossils","c_goldrush":"Gold Rush 1849","c_shipwreck":"Shipwreck Relics","c_mediterranean":"The Lost Mediterranean Collection","c_fossils_desc":"Millions of years old, buried in the cliffs.","c_goldrush_desc":"What the prospectors left behind.","c_shipwreck_desc":"A galleon's cargo, washed ashore.","c_mediterranean_desc":"A smuggler's plane went down in the desert in 1974. Its cargo is still out there.","a_ammonite":"Ammonite","a_fern":"Fossilised Fern","a_megalodon":"Megalodon Tooth","a_trilobite":"Trilobite","a_raptor_claw":"Raptor Claw","a_amber":"Amber with Insect","a_rex_tooth":"T. rex Tooth","a_pick_head":"Rusty Pick Head","a_miner_coin":"Miner's Coin","a_whiskey":"1850s Whiskey Bottle","a_pocket_watch":"Pocket Watch","a_assay_ingot":"Assay Gold Ingot","a_strongbox":"Stagecoach Strongbox","a_mother_lode":"The Mother Lode","t_curator":"Talk to the curator","t_fence":"Sell relics, no questions asked","t_survey":"Survey the ground","t_dig":"Dig","t_brush":"Brush it out","surveying":"Probing the soil...","digging":"Digging...","brush_slip":"Careful! You scratched it.","signal_none":"Only loose soil here. Maybe a few shards.","signal_faint":"Faint signal: something is down there.","signal_strong":"Strong signal! This could be big.","found_shards":"You found %s pottery shards.","found_artifact":"%s (condition %s%%)","wrong_step":"That's not the next step.","cell_busy":"Someone is already working there.","too_far":"You're too far away.","need_survey":"You need a soil probe.","need_dig":"You need an excavation shovel.","need_brush":"You need an archaeology brush.","survey_failed":"The reading was unclear. Try again.","too_fast":"Slow down.","inv_full":"Your pockets are full.","no_money":"You can't afford that.","tier_locked":"Your rank is too low.","already":"You're already on a dig.","museum_refuses":"The museum won't take items without papers.","already_restored":"Already restored.","no_site":"There's no dig site nearby.","not_leader":"Only the permit holder can do that.","bad_target":"Invalid player.","target_busy":"That player is already on a dig.","crew_full":"Your crew is full.","catalog":"Catalogue","undiscovered":"Undiscovered","restore_title":"Restoration lab","restore_hint":"In the lab, rub the dirt off with the mouse, a finger or the arrow keys.","restore_cancelled":"Restoration cancelled, nothing was charged.","cleaned":"Cleaned","close":"Close","restored":"%s restored. Condition now %s%%.","value":"Value","price":"Price","nothing_here":"Nothing to show.","sell_title":"Sell finds to the museum","fence_title":"The fence","sold":"Sold for %s.","sold_rep":"Sold for %s (+%s reputation).","sell_shards":"Sell pottery shards","sold_shards":"Sold %s shards for %s.","needs_tier":"Requires rank: %s","tools":"Tools","bought":"Bought: %s.","player_id":"Player ID","joined_crew":"You joined the crew. Head to the site.","waypoint":"Set waypoint to the site","leave":"Leave the dig","no_session":"No active dig","no_session_desc":"Get a permit from the museum curator."},"page":{"start":"Choose a cell. You survey it, dig, and brush the find free.","cell":"Cell %s","done":"Finished","dug":"Something shows. Brush it free.","brush":"Press when the marker is inside the mark, three times.","press":"Brush","clean":"Restore","empty":"No finds yet.","locked":"full version","new":"New site","book":"Catalogue","bag":"Your finds","money":"Money","sites":"Dig permit","grid":"Dig site","buy":"Get Excavation","dock":"Click or tap a cell three times: survey, dig, brush. With the keyboard: arrow keys and Enter. In the lab, rub the dirt off with the mouse, a finger or the arrow keys."}}</script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

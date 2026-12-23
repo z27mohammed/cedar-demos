@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكربت عزف فايف ام مع لعبة إيقاع: تجربة Busking Pro</title>
+<meta name="description" content="اعزف في متصفحك مقطوعتين أصليتين من Busking Pro بلوحة المفاتيح أو باللمس. لسيرفرات Qbox و QBCore و ESX.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/busking/ar/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/busking/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/busking/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/busking/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/busking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="سكربت عزف فايف ام مع لعبة إيقاع: تجربة Busking Pro">
+<meta property="og:description" content="اعزف في متصفحك مقطوعتين أصليتين من Busking Pro بلوحة المفاتيح أو باللمس. لسيرفرات Qbox و QBCore و ESX.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/busking/ar/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/busking/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مسارات النوتات في Busking Pro فوق ساحة مرسومة مساءً">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#2a1f33">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">انتقل إلى النص</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="العروض"><a href="../../hud-pro/ar/">HUD Pro</a><a href="../../ui/ar/">Cedar UI</a><a href="../../arcade/?lang=ar">Arcade</a><a href="../../excavation/ar/">Excavation</a><a href="../../paparazzi/ar/">Paparazzi</a><a href="../../busking/ar/" aria-current="page">Busking</a><a href="../../loading/?lang=ar">شاشة التحميل</a></nav><nav class="s-langs" aria-label="اللغة"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ar" hreflang="ar" href="../ar/" aria-current="true">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><div id="app" class="hidden">
+    <div class="panel">
+      <header>
+        <div class="title" data-i18n="title">Busking</div>
+        <div class="hint" data-i18n="quit_hint">ESC to stop playing</div>
+      </header>
+      <div class="stage">
+        <div class="side stats">
+          <div class="stat"><span data-i18n="score">Score</span><b id="score">0</b></div>
+          <div class="stat"><span data-i18n="combo">Combo</span><b id="combo">0</b></div>
+          <div class="stat"><span data-i18n="crowd">Crowd</span><b id="crowd">0</b></div>
+          <div class="stat accent"><span data-i18n="tips_est">Tips so far</span><b id="tips">$0</b></div>
+        </div>
+        <div class="lanes" id="lanes" dir="ltr">
+          <div class="lane" data-lane="0"><div class="key">D</div></div>
+          <div class="lane" data-lane="1"><div class="key">F</div></div>
+          <div class="lane" data-lane="2"><div class="key">J</div></div>
+          <div class="lane" data-lane="3"><div class="key">K</div></div>
+          <div class="hitline"></div>
+          <div id="judge" class="judge"></div>
+          <div id="banner" class="banner"></div>
+        </div>
+        <div class="side progress-wrap">
+          <div class="progress"><div id="progress"></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="popups"></div>
+  </div><section id="menu" class="paper"></section><p id="tip" class="paper" hidden><span class="keys">اضغط D F J K عندما تصل النوتة إلى الخط.</span><span class="taps">المس المسار عندما تصل نوتته إلى الخط.</span></p></div>
+<div class="dock"><p>اضغط D F J K عندما تصل النوتة إلى الخط، أو المس المسارات. كلما طالت السلسلة توقف عدد أكبر من الناس للاستماع.</p><button type="button" class="b" id="stop">توقف عن العزف</button><a href="https://cedarscripts.gumroad.com/l/cdr-busking-pro">احصل على Busking Pro</a></div>
+</div>
+<main id="text" class="s-text" tabindex="-1"><h1>اعزف مقابل الإكراميات في شوارع سيرفرك</h1><p class="lead">مسارات النوتات هي الواجهة الحقيقية للسكربت، مع مقطوعتين من الحزمة. الساحة والناس مرسومون لهذه الصفحة. أما على السيرفر فيتجمع المارة حول اللاعب.</p>
+<div class="pair"><section><h2>في هذا العرض</h2><ul><li>مقطوعتان من ست: Cedar Steps و Mirror Road</li><li>الآلات الأربع كلها</li><li>إكراميات بقواعد السكربت: الدقة والجمهور والصعوبة</li></ul></section><section><h2>في النسخة الكاملة فقط</h2><ul><li>أربع مقطوعات أخرى، اثنتان منها صعبتان، ومقطوعاتك الخاصة بحرف واحد لكل نوتة</li><li>وضع الفرقة: حتى أربعة لاعبين يعزفون المقطوعة نفسها، مع إكراميات أكثر لكل عضو</li><li>رخصة عازف، ومواقع بإكراميات إضافية، وستة مستويات للسمعة، ولوحة صدارة أسبوعية</li></ul><a class="b" href="https://cedarscripts.gumroad.com/l/cdr-busking-pro">احصل على Busking Pro</a></section></div>
+<p>Busking Pro إضافة لسكربتنا المجاني cdr_busking، وتحتاج إليه أيضاً: <a href="https://github.com/z27mohammed/cdr_busking"><bdi>cdr_busking</bdi></a></p><p>لديك سؤال؟ اسألنا على Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></main>
+<script type="application/json" id="strings">{"ui":{"title":"العزف في الشارع","combo":"سلسلة","score":"النقاط","perfect":"ممتاز","good":"جيد","miss":"فائتة","tips_est":"الإكراميات حتى الآن","crowd":"الجمهور","accuracy":"الدقة","quit_hint":"اضغط ESC لإيقاف العزف","get_ready":"استعد...","song_over":"انتهت المقطوعة!","paid":"ترك لك الجمهور إكراميات بقيمة $%s (الدقة %s%%)."},"pro":{"songs":"حزمة الأغاني","notes":"نوتة","diff_1":"سهل","diff_2":"متوسط","diff_3":"صعب","instrument":"الآلة","inst_set":"ستعزف على: %s.","inst_guitar":"جيتار كلاسيكي","inst_electric":"جيتار كهربائي","inst_bass":"جيتار باص","inst_bongos":"طبول بونغو","best_line":"أفضل دقة: %s%%","tips_line":"البقشيش المكتسب: $%s"},"page":{"play":"اعزف","locked":"النسخة الكاملة","record":"هذا أفضل أداء لك.","stop":"توقف عن العزف","dock":"اضغط D F J K عندما تصل النوتة إلى الخط، أو المس المسارات. كلما طالت السلسلة توقف عدد أكبر من الناس للاستماع.","buy":"احصل على Busking Pro","howkeys":"اضغط D F J K عندما تصل النوتة إلى الخط.","howtaps":"المس المسار عندما تصل نوتته إلى الخط."},"store":"https://cedarscripts.gumroad.com/l/cdr-busking-pro"}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

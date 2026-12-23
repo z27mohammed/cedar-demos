@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script FiveM di scavi e caccia al tesoro: gioca la demo di Excavation</title>
+<meta name="description" content="Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il catalogo. Parte dello script FiveM per Qbox, QBCore ed ESX.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/excavation/it/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/excavation/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/excavation/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/excavation/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/excavation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Script FiveM di scavi e caccia al tesoro: gioca la demo di Excavation">
+<meta property="og:description" content="Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il catalogo. Parte dello script FiveM per Qbox, QBCore ed ESX.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/excavation/it/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/excavation/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uno scavo disegnato con nove riquadri e un taccuino dei reperti">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#38281c">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Vai al testo</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demo"><a href="../../hud-pro/it/">HUD Pro</a><a href="../../ui/it/">Cedar UI</a><a href="../../arcade/?lang=it">Arcade</a><a href="../../excavation/it/" aria-current="page">Excavation</a><a href="../../paparazzi/it/">Paparazzi</a><a href="../../busking/it/">Busking</a><a href="../../loading/?lang=it">Caricamento</a></nav><nav class="s-langs" aria-label="Lingua"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/" aria-current="true">Italiano</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><div class="field"><div class="pit"><p id="note" role="status"></p><div id="dig" role="group" aria-label="Scavo"></div></div>
+<aside class="paper book"><header><span id="rank"></span><span id="money" aria-label="Soldi"></span></header><h3>Permesso di scavo</h3><div class="sites" role="radiogroup" aria-label="Permesso di scavo"><button type="button" role="radio" data-col="fossils">Fossili</button><button type="button" role="radio" data-col="goldrush">Corsa all&#x27;oro 1849</button><a class="lockd" href="https://cedarscripts.gumroad.com/l/cdr-excavation">Relitti del naufragio, La collezione mediterranea perduta: versione completa</a></div>
+<h3>I tuoi reperti</h3><ul id="bag"></ul><div class="acts"><button type="button" class="b soft" id="shards" hidden></button><button type="button" class="b" id="book">Catalogo</button><button type="button" class="b soft" id="new">Nuovo scavo</button></div></aside></div>
+<div id="brush" class="paper" hidden><div><b></b><i></i></div><span></span><button type="button" class="b">Spennella</button></div><div id="catalog" class="win hidden">
+    <header>
+      <div>
+        <div class="title" data-i18n="catalog">Catalogue</div>
+        <div class="sub" id="cat-sub"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div class="repbar"><div id="rep-fill"></div></div>
+    <div id="cols"></div>
+  </div>
+
+  <div id="restore" class="win hidden">
+    <header>
+      <div>
+        <div class="title" data-i18n="restore_title">Restoration lab</div>
+        <div class="sub" data-i18n="restore_hint"></div>
+      </div>
+      <button class="x" data-close>&times;</button>
+    </header>
+    <div class="lab">
+      <div class="plate" id="plate">
+        <div class="relic" id="relic"><div id="relic-art"></div><span id="relic-name"></span></div>
+        <canvas id="dirt" tabindex="0" role="img" width="520" height="320"></canvas>
+      </div>
+      <div class="labbar">
+        <span data-i18n="cleaned">Cleaned</span>
+        <div class="meter"><div id="clean-fill"></div></div>
+        <b id="clean-pct">0%</b>
+        <b id="timer"></b>
+      </div>
+    </div>
+  </div></div>
+<div class="dock"><p>Clicca o tocca un riquadro tre volte: sonda, scava, spennella. Con la tastiera: frecce e Invio. In laboratorio togli la terra con il mouse, un dito o le frecce.</p><a href="https://cedarscripts.gumroad.com/l/cdr-excavation">Vai a Excavation</a></div>
+</div>
+<main id="text" class="s-text" tabindex="-1"><h1>Porta alla luce qualcosa che valga la pena tenere</h1><p class="lead">Il laboratorio di restauro e il catalogo sono la vera interfaccia dello script. Lo scavo è disegnato per questa pagina: su un server il giocatore ci sta sopra, usa sonda, pala e pennello, e fino a quattro persone scavano insieme.</p>
+<div class="pair"><section><h2>In questa demo</h2><ul><li>Due collezioni su quattro: Fossili e Corsa all&#x27;oro 1849, 14 reperti</li><li>Le stesse probabilità, condizioni e prezzi della configurazione predefinita</li><li>Laboratorio di restauro, catalogo, vendita al museo e gradi</li></ul></section><section><h2>Solo nella versione completa</h2><ul><li>Altre due collezioni con 14 reperti: Relitti del naufragio e La collezione mediterranea perduta</li><li>Otto siti di scavo, squadre fino a quattro persone, permessi e attrezzi come oggetti</li><li>Scavi senza permesso, un ricettatore che non fa domande e una possibile segnalazione alla polizia</li></ul><a class="b" href="https://cedarscripts.gumroad.com/l/cdr-excavation">Vai a Excavation</a></section></div>
+<p>Funziona con Qbox, QBCore ed ESX. Inglese, italiano e arabo.</p><p>Domande? Scrivici su Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></main>
+<script type="application/json" id="strings">{"ui":{"title":"Scavi","error":"Qualcosa è andato storto.","condition":"Condizione","documented":"Documentato","no_papers":"Senza documenti","r_common":"Comune","r_uncommon":"Non comune","r_rare":"Raro","r_epic":"Epico","r_legendary":"Leggendario","tier":"Grado","tier_1":"Volontario","tier_2":"Assistente di scavo","tier_3":"Archeologo","tier_4":"Curatore","tier_up":"Promozione! Ora sei: %s","rep":"Reputazione","finds":"Reperti","rep_line":"Reputazione %s · %s reperti","c_fossils":"Fossili","c_goldrush":"Corsa all'oro 1849","c_shipwreck":"Relitti del naufragio","c_mediterranean":"La collezione mediterranea perduta","c_fossils_desc":"Milioni di anni, sepolti tra le rocce.","c_goldrush_desc":"Quello che i cercatori d'oro hanno lasciato.","c_shipwreck_desc":"Il carico di un galeone, portato a riva.","c_mediterranean_desc":"Un aereo di contrabbandieri è precipitato nel deserto nel 1974. Il carico è ancora là.","a_ammonite":"Ammonite","a_fern":"Felce fossile","a_megalodon":"Dente di megalodonte","a_trilobite":"Trilobite","a_raptor_claw":"Artiglio di raptor","a_amber":"Ambra con insetto","a_rex_tooth":"Dente di T. rex","a_pick_head":"Testa di piccone arrugginita","a_miner_coin":"Moneta del minatore","a_whiskey":"Bottiglia di whiskey del 1850","a_pocket_watch":"Orologio da taschino","a_assay_ingot":"Lingotto d'oro saggiato","a_strongbox":"Cassaforte della diligenza","a_mother_lode":"Il Filone Madre","t_curator":"Parla con il curatore","t_fence":"Vendi reperti, senza domande","t_survey":"Sonda il terreno","t_dig":"Scava","t_brush":"Pulisci con il pennello","surveying":"Sondaggio del terreno...","digging":"Scavo in corso...","brush_slip":"Attenzione! L'hai graffiato.","signal_none":"Solo terra smossa. Forse qualche coccio.","signal_faint":"Segnale debole: c'è qualcosa là sotto.","signal_strong":"Segnale forte! Potrebbe essere qualcosa di grosso.","found_shards":"Hai trovato %s cocci.","found_artifact":"%s (condizione %s%%)","wrong_step":"Non è il passo successivo.","cell_busy":"Qualcuno ci sta già lavorando.","too_far":"Sei troppo lontano.","need_survey":"Ti serve una sonda da terreno.","need_dig":"Ti serve una pala da scavo.","need_brush":"Ti serve un pennello da archeologo.","survey_failed":"Lettura poco chiara. Riprova.","too_fast":"Rallenta.","inv_full":"Non hai spazio nell'inventario.","no_money":"Non puoi permettertelo.","tier_locked":"Il tuo grado è troppo basso.","already":"Sei già impegnato in uno scavo.","museum_refuses":"Il museo non accetta reperti senza documenti.","already_restored":"Già restaurato.","no_site":"Non c'è nessun sito di scavo qui vicino.","not_leader":"Solo il titolare del permesso può farlo.","bad_target":"Giocatore non valido.","target_busy":"Quel giocatore è già in uno scavo.","crew_full":"La squadra è al completo.","catalog":"Catalogo","undiscovered":"Non scoperto","restore_title":"Laboratorio di restauro","restore_hint":"In laboratorio togli la terra con il mouse, un dito o le frecce.","restore_cancelled":"Restauro annullato, nessun addebito.","cleaned":"Pulito","close":"Chiudi","restored":"%s restaurato. Condizione ora %s%%.","value":"Valore","price":"Prezzo","nothing_here":"Niente da mostrare.","sell_title":"Vendi reperti al museo","fence_title":"Il ricettatore","sold":"Venduto per %s.","sold_rep":"Venduto per %s (+%s reputazione).","sell_shards":"Vendi i cocci","sold_shards":"Venduti %s cocci per %s.","needs_tier":"Richiede il grado: %s","tools":"Attrezzi","bought":"Acquistato: %s.","player_id":"ID giocatore","joined_crew":"Sei nella squadra. Raggiungi il sito.","waypoint":"Imposta il percorso verso il sito","leave":"Abbandona lo scavo","no_session":"Nessuno scavo attivo","no_session_desc":"Ottieni un permesso dal curatore del museo."},"page":{"start":"Scegli un riquadro: lo sondi, scavi e liberi il reperto con il pennello.","cell":"Riquadro %s","done":"Finito","dug":"Spunta qualcosa. Liberalo con il pennello.","brush":"Premi quando il segno è dentro la zona, tre volte.","press":"Spennella","clean":"Restaura","empty":"Ancora nessun reperto.","locked":"versione completa","new":"Nuovo scavo","book":"Catalogo","bag":"I tuoi reperti","money":"Soldi","sites":"Permesso di scavo","grid":"Scavo","buy":"Vai a Excavation","dock":"Clicca o tocca un riquadro tre volte: sonda, scava, spennella. Con la tastiera: frecce e Invio. In laboratorio togli la terra con il mouse, un dito o le frecce."}}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Script chitarra per FiveM con gioco ritmico: suona la demo di Busking Pro</title>
+<meta name="description" content="Suona nel browser due brani originali di Busking Pro, con tastiera o tocco. Per server Qbox, QBCore ed ESX.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/busking/it/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/busking/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/busking/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/busking/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/busking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Script chitarra per FiveM con gioco ritmico: suona la demo di Busking Pro">
+<meta property="og:description" content="Suona nel browser due brani originali di Busking Pro, con tastiera o tocco. Per server Qbox, QBCore ed ESX.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/busking/it/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/busking/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le corsie delle note di Busking Pro su una piazza disegnata di sera">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#2a1f33">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Vai al testo</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demo"><a href="../../hud-pro/it/">HUD Pro</a><a href="../../ui/it/">Cedar UI</a><a href="../../arcade/?lang=it">Arcade</a><a href="../../excavation/it/">Excavation</a><a href="../../paparazzi/it/">Paparazzi</a><a href="../../busking/it/" aria-current="page">Busking</a><a href="../../loading/?lang=it">Caricamento</a></nav><nav class="s-langs" aria-label="Lingua"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/" aria-current="true">Italiano</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><div id="app" class="hidden">
+    <div class="panel">
+      <header>
+        <div class="title" data-i18n="title">Busking</div>
+        <div class="hint" data-i18n="quit_hint">ESC to stop playing</div>
+      </header>
+      <div class="stage">
+        <div class="side stats">
+          <div class="stat"><span data-i18n="score">Score</span><b id="score">0</b></div>
+          <div class="stat"><span data-i18n="combo">Combo</span><b id="combo">0</b></div>
+          <div class="stat"><span data-i18n="crowd">Crowd</span><b id="crowd">0</b></div>
+          <div class="stat accent"><span data-i18n="tips_est">Tips so far</span><b id="tips">$0</b></div>
+        </div>
+        <div class="lanes" id="lanes" dir="ltr">
+          <div class="lane" data-lane="0"><div class="key">D</div></div>
+          <div class="lane" data-lane="1"><div class="key">F</div></div>
+          <div class="lane" data-lane="2"><div class="key">J</div></div>
+          <div class="lane" data-lane="3"><div class="key">K</div></div>
+          <div class="hitline"></div>
+          <div id="judge" class="judge"></div>
+          <div id="banner" class="banner"></div>
+        </div>
+        <div class="side progress-wrap">
+          <div class="progress"><div id="progress"></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="popups"></div>
+  </div><section id="menu" class="paper"></section><p id="tip" class="paper" hidden><span class="keys">Premi D F J K quando una nota arriva alla linea.</span><span class="taps">Tocca la corsia quando la nota arriva alla linea.</span></p></div>
+<div class="dock"><p>Premi D F J K quando una nota arriva alla linea, oppure tocca le corsie. Più lunga è la combo, più persone si fermano ad ascoltare.</p><button type="button" class="b" id="stop">Smetti di suonare</button><a href="https://cedarscripts.gumroad.com/l/cdr-busking-pro">Vai a Busking Pro</a></div>
+</div>
+<main id="text" class="s-text" tabindex="-1"><h1>Suona per le mance nelle strade del tuo server</h1><p class="lead">Le corsie delle note sono la vera interfaccia dello script, con due brani del pacchetto. La piazza e le persone sono disegnate per questa pagina. Su un server, attorno al giocatore si raccolgono i passanti.</p>
+<div class="pair"><section><h2>In questa demo</h2><ul><li>Due brani su sei: Cedar Steps e Mirror Road</li><li>Tutti e quattro gli strumenti</li><li>Mance con le regole dello script: precisione, pubblico e difficoltà</li></ul></section><section><h2>Solo nella versione completa</h2><ul><li>Altri quattro brani, due dei quali difficili, e brani tuoi con un carattere per nota</li><li>Modalità band: fino a quattro giocatori suonano lo stesso brano, con più mance per ogni membro</li><li>Licenza da musicista di strada, zone con mance extra, sei livelli di reputazione e classifica settimanale</li></ul><a class="b" href="https://cedarscripts.gumroad.com/l/cdr-busking-pro">Vai a Busking Pro</a></section></div>
+<p>Busking Pro è un&#x27;aggiunta al nostro script gratuito cdr_busking, che ti serve comunque: <a href="https://github.com/z27mohammed/cdr_busking"><bdi>cdr_busking</bdi></a></p><p>Domande? Scrivici su Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></main>
+<script type="application/json" id="strings">{"ui":{"title":"Artista di strada","combo":"Combo","score":"Punti","perfect":"Perfetto","good":"Bene","miss":"Mancata","tips_est":"Mance finora","crowd":"Pubblico","accuracy":"Precisione","quit_hint":"ESC per smettere di suonare","get_ready":"Preparati...","song_over":"Fine del pezzo!","paid":"Il pubblico ti ha lasciato $%s di mance (precisione %s%%)."},"pro":{"songs":"Pacchetto canzoni","notes":"note","diff_1":"Facile","diff_2":"Normale","diff_3":"Difficile","instrument":"Strumento","inst_set":"Suonerai: %s.","inst_guitar":"Chitarra acustica","inst_electric":"Chitarra elettrica","inst_bass":"Basso","inst_bongos":"Bonghi","best_line":"Precisione migliore: %s%%","tips_line":"Mance guadagnate: $%s"},"page":{"play":"Suona","locked":"Versione completa","record":"È il tuo record.","stop":"Smetti di suonare","dock":"Premi D F J K quando una nota arriva alla linea, oppure tocca le corsie. Più lunga è la combo, più persone si fermano ad ascoltare.","buy":"Vai a Busking Pro","howkeys":"Premi D F J K quando una nota arriva alla linea.","howtaps":"Tocca la corsia quando la nota arriva alla linea."},"store":"https://cedarscripts.gumroad.com/l/cdr-busking-pro"}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

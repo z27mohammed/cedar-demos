@@ -1,11 +1,15 @@
 # Cedar Scripts: browser demos
 Try our FiveM scripts without installing anything.
 
-- **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)**: 2 of the 8 arcade games (keyboard or gamepad). [Full version](https://cedarscripts.gumroad.com/l/cdr-arcade)
-- **[cdr_loading](https://z27mohammed.github.io/cedar-demos/loading/)**: the loading screen you can play. [Free, source here](https://github.com/z27mohammed/cdr_loading)
+| Demo | What you can try | Script |
+|---|---|---|
+| **[HUD Pro](https://z27mohammed.github.io/cedar-demos/hud-pro/)** | drive, fly and sail with the HUD, open the editor, drag and restyle everything | [shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro) |
+| **[Cedar UI](https://z27mohammed.github.io/cedar-demos/ui/)** | 13 components, 8 skill checks, 6 themes, Lua code to copy | [shop](https://cedarscripts.gumroad.com/l/cdr-ui) |
+| **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)** | 2 of the 8 arcade games | [shop](https://cedarscripts.gumroad.com/l/cdr-arcade) |
+| **[cdr_loading](https://z27mohammed.github.io/cedar-demos/loading/)** | the loading screen you can play | [free, source here](https://github.com/z27mohammed/cdr_loading) |
 
-Languages: add `?lang=en`, `?lang=it` or `?lang=ar`.
+Every demo is in English, Italian and Arabic.
 
-The demos may be played here. Copying or reusing the Cedar Arcade code or artwork is not allowed; cdr_loading is MIT. Fonts are under the SIL Open Font License, see the `fonts` folders.
+The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_loading and cdr_fireworks are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
 
 Support: https://discord.gg/N7MJxzhPAS

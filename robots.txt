@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://z27mohammed.github.io/cedar-demos/sitemap.xml

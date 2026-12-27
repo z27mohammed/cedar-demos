@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUD gratis per FiveM (Qbox, QBCore, ESX): provalo nel browser</title>
+<meta name="description" content="Guida con cdr_hud, il nostro HUD gratuito per FiveM. Velocità, marcia, carburante, cintura, salute, voce e bussola. Cambialo con /hud e poi scaricalo. Licenza MIT.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/hud/it/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/hud/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/hud/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/hud/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/hud/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="HUD gratis per FiveM (Qbox, QBCore, ESX): provalo nel browser">
+<meta property="og:description" content="Guida con cdr_hud, il nostro HUD gratuito per FiveM. Velocità, marcia, carburante, cintura, salute, voce e bussola. Cambialo con /hud e poi scaricalo. Licenza MIT.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/hud/it/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/hud/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L&#x27;interfaccia del cdr_hud gratuito sopra una strada disegnata al tramonto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#12262c">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Vai al testo</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demo"><a href="../../hud-pro/it/">HUD Pro</a><a href="../../hud/it/" aria-current="page">HUD gratis</a><a href="../../ui/it/">Cedar UI</a><a href="../../arcade/?lang=it">Arcade</a><a href="../../fireworks/it/">Fuochi d&#x27;artificio</a><a href="../../excavation/it/">Excavation</a><a href="../../paparazzi/it/">Paparazzi</a><a href="../../busking/it/">Busking</a><a href="../../loading/?lang=it">Caricamento</a></nav><nav class="s-langs" aria-label="Lingua"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/" aria-current="true">Italiano</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><canvas id="map" aria-hidden="true"></canvas><div id="hud">
+<div id="app" class="hidden" data-layout="left">
+
+    <div id="compass" class="compass hidden" dir="ltr">
+      <div class="heading"><b id="hdg">0</b>°</div>
+      <div class="tape-wrap">
+        <div class="tape" id="tape"></div>
+        <div class="needle"></div>
+      </div>
+      <div class="where"><span id="street"></span><span id="zone"></span></div>
+    </div>
+
+    <div id="player" class="cluster player">
+      <div id="gauges" class="gauges"></div>
+    </div>
+
+    <div id="vehicle" class="cluster vehicle hidden">
+      <div class="speedo" id="speedo">
+        <div class="speed" dir="ltr"><b id="speed">0</b><span id="unit" data-i18n="unit_kmh">km/h</span></div>
+        <div class="gear" id="gear">N</div>
+      </div>
+      <div class="bars">
+        <div class="bar hidden" id="fuelBar"><i id="fuelIc"></i><div class="track"><div class="fill" id="fuelFill"></div></div><em id="fuelVal">0</em></div>
+        <div class="bar hidden" id="engBar"><i id="engIc"></i><div class="track"><div class="fill" id="engFill"></div></div><em id="engVal">0</em></div>
+      </div>
+      <div class="flags">
+        <div class="flag hidden" id="beltFlag"><i id="beltIc"></i><span data-i18n="ui_belt">Belt</span></div>
+        <div class="flag hidden harness" id="harnessFlag"><span data-i18n="ui_harness">Harness</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><p id="say" role="status"></p></div>
+<section id="dock" aria-label="Prova qualcosa">
+<div class="kinds" role="radiogroup" aria-label="Dove sei"><button type="button" role="radio" aria-checked="false" data-act="go-car">Auto<kbd>1</kbd></button><button type="button" role="radio" aria-checked="false" data-act="go-foot">A piedi<kbd>2</kbd></button><button type="button" role="radio" aria-checked="false" data-act="go-dive">Sott&#x27;acqua<kbd>3</kbd></button></div>
+<div class="pad4" role="group" aria-label="Guida"><button type="button" data-hold="left" aria-label="Sterza a sinistra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button><button type="button" data-hold="right" aria-label="Sterza a destra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l10 8L8 20z"/></svg></button><button type="button" data-hold="down" aria-label="Frena o indietreggia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 10 8-10z"/></svg></button><button type="button" data-hold="up" aria-label="Accelera o cammina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 12 6l8 10z"/></svg></button></div>
+<div id="acts" role="group" aria-label="Prova qualcosa"><button type="button" data-act="belt" aria-pressed="false" data-for="car">Cintura<kbd>B</kbd></button><button type="button" data-hold="run" data-for="foot">Corri<kbd>Shift</kbd></button><button type="button" data-hold="talk">Parla<kbd>N</kbd></button><button type="button" data-act="voice">Raggio della voce<kbd>V</kbd></button><button type="button" data-act="radio" aria-pressed="false">Radio<kbd>R</kbd></button><button type="button" data-act="low" aria-pressed="false" data-for="car">Poco carburante<kbd>F</kbd></button><button type="button" data-act="hit" data-for="car">Incidente<kbd>X</kbd></button><button type="button" data-act="hit" data-for="foot dive">Fatti male<kbd>X</kbd></button><button type="button" data-act="heal">Ripara e cura<kbd>H</kbd></button></div>
+<div class="go"><a class="pro" href="../../hud-pro/it/">Demo di HUD Pro</a><button type="button" id="open" data-act="menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Impostazioni HUD<kbd>O</kbd></button><a class="get" href="https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip">Scarica gratis</a></div>
+<p class="auto-on">La demo guida da sola. Usa le frecce per prendere il volante.</p><button type="button" class="auto-off" data-act="tour">Rivedi il viaggio</button>
+</section>
+<div id="menu" role="dialog" hidden></div>
+</div>
+<main id="text" class="s-text" tabindex="-1">
+<h1>HUD gratis per FiveM: Qbox, QBCore ed ESX</h1>
+<p class="lead">Stai usando l&#x27;interfaccia di cdr_hud 1.0.1. La strada è disegnata per questa pagina. Sul tuo server la stessa interfaccia mostra i valori del gioco.</p>
+<p class="phone-note">Sullo schermo di un telefono gli elementi sono più vicini tra loro che nel gioco.</p>
+<div class="two">
+<section><h2>Cosa mostra</h2><ul><li>Salute, armatura, fame, sete, resistenza e ossigeno. Anche lo stress, se il tuo framework lo prevede.</li><li>Velocità in km/h o mph, marcia, carburante, motore e cintura.</li><li>Raggio della voce, chi parla e radio, con <code>pma-voice</code>.</li><li>Bussola con via e zona.</li><li>Ogni giocatore lo cambia con <code>/hud</code>: nasconde gli elementi, sceglie la dimensione dal 70 al 130%, il colore e il lato dello schermo.</li><li>Inglese, italiano e arabo, con layout da destra a sinistra.</li></ul></section>
+<section><h2>Installazione in 3 passi</h2><ol><li><span>Estrai <code>cdr_hud.zip</code> e metti la cartella <code>cdr_hud</code> tra le tue risorse. Serve solo ox_lib.</span></li><li><span>Scrivi <code>ensure cdr_hud</code> in server.cfg, dopo il framework e ox_lib. Lingua: <code>setr ox:locale "it"</code>.</span></li><li><span>Disattiva l'altro HUD (qb-hud, qbx_hud, esx_hud). Riavvia e scrivi <code>/hud</code>.</span></li></ol><a class="buy" href="https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip">Scarica gratis</a></section>
+</div>
+<section><h2>Cosa aggiunge HUD Pro</h2><p>cdr_hud è completo e resta gratuito. HUD Pro è il nostro HUD a pagamento per i server che vogliono di più.</p>
+<table class="vs" role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">cdr_hud, gratis</th><th scope="col" role="columnheader">HUD Pro, 19,99 €</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Posizione</th><td role="cell">Fissa. I giocatori scelgono sinistra o destra.</td><td role="cell">I giocatori trascinano ogni elemento. Tu puoi bloccare quello che deve restare fermo.</td></tr><tr role="row"><th scope="row" role="rowheader">Indicatori di stato</th><td role="cell">Anelli</td><td role="cell">8 stili</td></tr><tr role="row"><th scope="row" role="rowheader">Tachimetro</th><td role="cell">1</td><td role="cell">7, con giri motore e contachilometri</td></tr><tr role="row"><th scope="row" role="rowheader">Velivoli e barche</th><td role="cell">Lo stesso riquadro della velocità dell&#x27;auto</td><td role="cell">Strumenti dedicati</td></tr><tr role="row"><th scope="row" role="rowheader">Soldi, lavoro, orologio, arma</th><td role="cell">No</td><td role="cell">Sì</td></tr><tr role="row"><th scope="row" role="rowheader">Predefinito per tutti</th><td role="cell">In config.lua</td><td role="cell">In config.lua, o pubblicato direttamente dal gioco</td></tr><tr role="row"><th scope="row" role="rowheader">Licenza</th><td role="cell">MIT, open source</td><td role="cell">Una chiave di licenza per server</td></tr></tbody></table>
+<p>Se più avanti cambi idea, i giocatori possono importare in HUD Pro le impostazioni di cdr_hud.</p><p class="links"><a class="buy" href="../../hud-pro/it/">Guida con HUD Pro</a><a href="https://cedarscripts.gumroad.com/l/cdr-hud-pro">HUD Pro nel negozio</a></p></section>
+<div class="two">
+<section class="keys-part"><h2>Tasti di questa demo</h2><dl class="keys"><div><dt><kbd>Frecce o WASD</kbd></dt><dd>sterza, accelera, frena</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>auto, a piedi, sott&#x27;acqua</dd></div><div><dt><kbd>B</kbd></dt><dd>cintura</dd></div><div><dt><kbd>N</kbd><kbd>V</kbd><kbd>R</kbd></dt><dd>parla, raggio della voce, radio</dd></div><div><dt><kbd>Shift</kbd></dt><dd>corri, a piedi</dd></div><div><dt><kbd>F</kbd><kbd>X</kbd><kbd>H</kbd></dt><dd>poco carburante, incidente, ripara e cura</dd></div><div><dt><kbd>O</kbd></dt><dd>impostazioni HUD, Esc le chiude</dd></div></dl></section>
+<section><h2>Codice e aiuto</h2><p>Codice sorgente su GitHub: <a href="https://github.com/z27mohammed/cdr_hud"><bdi>z27mohammed/cdr_hud</bdi></a></p><p>Domande? Scrivici su Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></section>
+</div>
+</main>
+<script type="application/json" id="strings">{"places":{"car":[["Via del Porto","Centro storico"],["Strada del Faro","La costa"],["Passo dei Cedri","Bosco nord"],["Via del Mulino","Campi lunghi"]],"air":[["","Campi lunghi"],["","Ansa del fiume"],["","Bosco nord"]],"boat":[["","Baia del Faro"],["","Isole dei Cedri"]]},"say":{"start":"Questa è l'interfaccia del cdr_hud gratuito su una strada disegnata. Guida da sola finché non tocchi un comando.","belt":"Senza cintura la spia lampeggia in rosso. Nel gioco te lo ricorda anche un suono leggero.","voice":"Qualcuno parla, poi si attiva un canale radio. Guarda l'indicatore della voce.","units":"Con /hud ogni giocatore sceglie mph, un altro colore e cosa mostrare.","low":"Poco carburante: la barra diventa rossa.","crash":"Un incidente. Scendono salute, armatura e motore.","heal":"Riparato e curato.","foot":"A piedi il tachimetro sparisce. La resistenza compare quando corri.","dive":"L'ossigeno compare solo quando serve.","up":"Aria finita. Si torna a terra.","yours":"Ora guidi tu.","calm":"Il tuo dispositivo chiede meno movimento, quindi l'auto aspetta te. Usa i pulsanti qui sotto."},"ui":{"back":"Indietro","close":"Chiudi","ok":"Conferma","cancel":"Annulla","note":"Le stesse opzioni dello script. Sul tuo server questo menu lo disegna ox_lib.","hides":"Armatura e stress spariscono a 0, la resistenza quando è piena, l'ossigeno fuori dall'acqua."},"hud":{"title":"HUD","hud_menu":"Impostazioni HUD","group_player":"Elementi giocatore","group_player_desc":"Salute, armatura, bisogni, voce","group_vehicle":"Elementi veicolo","group_vehicle_desc":"Tachimetro, carburante, marcia, cintura","group_general":"Aspetto e unità","group_general_desc":"Unità, scala, colore, disposizione","el_health":"Salute","el_armor":"Armatura","el_hunger":"Fame","el_thirst":"Sete","el_stress":"Stress","el_stamina":"Resistenza","el_oxygen":"Ossigeno","el_voice":"Voce","el_speedo":"Tachimetro","el_fuel":"Carburante","el_gear":"Marcia","el_seatbelt":"Cintura","el_engine":"Stato motore","el_compass":"Bussola","on":"Attivo","off":"Disattivo","units":"Unità di velocità","units_kmh":"km/h","units_mph":"mph","scale":"Scala","scale_label":"Scala HUD (%)","accent":"Colore principale","accent_label":"Colore principale","layout":"Disposizione","layout_auto":"Automatica","layout_left":"Sinistra","layout_right":"Destra","reset":"Ripristina predefiniti","reset_desc":"Ripristina tutte le opzioni qui sopra","reset_done":"Impostazioni HUD ripristinate.","saved":"Impostazioni HUD salvate.","seatbelt_on":"Cintura allacciata","seatbelt_off":"Cintura slacciata","kb_seatbelt":"Allaccia/slaccia la cintura","cmd_help":"Apri le impostazioni dell'HUD","dir_n":"N","dir_ne":"NE","dir_e":"E","dir_se":"SE","dir_s":"S","dir_sw":"SO","dir_w":"O","dir_nw":"NO","unit_kmh":"km/h","unit_mph":"mph","ui_belt":"Cintura","ui_engine":"Motore","ui_fuel":"Carb.","ui_harness":"Imbrago","ui_gear_n":"N","ui_gear_r":"R","ui_radio":"Radio","ui_voice_1":"Sussurro","ui_voice_2":"Normale","ui_voice_3":"Urlo"},"cfg":{"defaults":{"show":{"health":true,"armor":true,"hunger":true,"thirst":true,"stress":true,"stamina":true,"oxygen":true,"voice":true,"speedo":true,"fuel":true,"gear":true,"seatbelt":true,"engine":true,"compass":true},"mph":false,"scale":100,"layout":"auto","accent":"#4fd1c5"},"hide":{"armor":true,"stress":true,"stamina":true,"oxygen":true},"interval":{"onFoot":200,"vehicle":100},"lists":{"player":["health","armor","hunger","thirst","stress","stamina","oxygen","voice","compass"],"vehicle":["speedo","fuel","gear","seatbelt","engine"],"layouts":["auto","left","right"]}}}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

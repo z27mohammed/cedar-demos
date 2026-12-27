@@ -4,6 +4,7 @@ Try our FiveM scripts without installing anything.
 | Demo | What you can try | Script |
 |---|---|---|
 | **[HUD Pro](https://z27mohammed.github.io/cedar-demos/hud-pro/)** | drive, fly and sail with the HUD, open the editor, drag and restyle everything | [shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro) |
+| **[cdr_hud](https://z27mohammed.github.io/cedar-demos/hud/)** | drive with the free HUD and change every setting | [free, source here](https://github.com/z27mohammed/cdr_hud) |
 | **[Cedar UI](https://z27mohammed.github.io/cedar-demos/ui/)** | 13 components, 8 skill checks, 6 themes, Lua code to copy | [shop](https://cedarscripts.gumroad.com/l/cdr-ui) |
 | **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)** | 2 of the 8 arcade games | [shop](https://cedarscripts.gumroad.com/l/cdr-arcade) |
 | **[Excavation](https://z27mohammed.github.io/cedar-demos/excavation/)** | dig, brush and restore finds of 2 collections | [shop](https://cedarscripts.gumroad.com/l/cdr-excavation) |
@@ -14,6 +15,6 @@ Try our FiveM scripts without installing anything.
 
 Every demo is in English, Italian and Arabic.
 
-The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_loading and cdr_fireworks are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
+The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_hud, cdr_loading and cdr_fireworks are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
 
 Support: https://discord.gg/N7MJxzhPAS

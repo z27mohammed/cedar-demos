@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكربت هود فايف ام مجاني لـ Qbox و QBCore و ESX: جرّبه في متصفحك</title>
+<meta name="description" content="قُد مع cdr_hud، واجهتنا المجانية لسيرفرات FiveM: السرعة والغيار والوقود وحزام الأمان والصحة والصوت والبوصلة. غيّرها بالأمر /hud ثم نزّلها. رخصة MIT.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/hud/ar/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/hud/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/hud/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/hud/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/hud/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="سكربت هود فايف ام مجاني لـ Qbox و QBCore و ESX: جرّبه في متصفحك">
+<meta property="og:description" content="قُد مع cdr_hud، واجهتنا المجانية لسيرفرات FiveM: السرعة والغيار والوقود وحزام الأمان والصحة والصوت والبوصلة. غيّرها بالأمر /hud ثم نزّلها. رخصة MIT.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/hud/ar/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/hud/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="واجهة cdr_hud المجانية فوق طريق مرسوم وقت الغروب">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#12262c">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">انتقل إلى النص</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="العروض"><a href="../../hud-pro/ar/">HUD Pro</a><a href="../../hud/ar/" aria-current="page">هود مجاني</a><a href="../../ui/ar/">Cedar UI</a><a href="../../arcade/?lang=ar">Arcade</a><a href="../../fireworks/ar/">الألعاب النارية</a><a href="../../excavation/ar/">Excavation</a><a href="../../paparazzi/ar/">Paparazzi</a><a href="../../busking/ar/">Busking</a><a href="../../loading/?lang=ar">شاشة التحميل</a></nav><nav class="s-langs" aria-label="اللغة"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ar" hreflang="ar" href="../ar/" aria-current="true">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><canvas id="world" aria-hidden="true"></canvas><canvas id="map" aria-hidden="true"></canvas><div id="hud">
+<div id="app" class="hidden" data-layout="left">
+
+    <div id="compass" class="compass hidden" dir="ltr">
+      <div class="heading"><b id="hdg">0</b>°</div>
+      <div class="tape-wrap">
+        <div class="tape" id="tape"></div>
+        <div class="needle"></div>
+      </div>
+      <div class="where"><span id="street"></span><span id="zone"></span></div>
+    </div>
+
+    <div id="player" class="cluster player">
+      <div id="gauges" class="gauges"></div>
+    </div>
+
+    <div id="vehicle" class="cluster vehicle hidden">
+      <div class="speedo" id="speedo">
+        <div class="speed" dir="ltr"><b id="speed">0</b><span id="unit" data-i18n="unit_kmh">km/h</span></div>
+        <div class="gear" id="gear">N</div>
+      </div>
+      <div class="bars">
+        <div class="bar hidden" id="fuelBar"><i id="fuelIc"></i><div class="track"><div class="fill" id="fuelFill"></div></div><em id="fuelVal">0</em></div>
+        <div class="bar hidden" id="engBar"><i id="engIc"></i><div class="track"><div class="fill" id="engFill"></div></div><em id="engVal">0</em></div>
+      </div>
+      <div class="flags">
+        <div class="flag hidden" id="beltFlag"><i id="beltIc"></i><span data-i18n="ui_belt">Belt</span></div>
+        <div class="flag hidden harness" id="harnessFlag"><span data-i18n="ui_harness">Harness</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><p id="say" role="status"></p></div>
+<section id="dock" aria-label="جرّب شيئاً">
+<div class="kinds" role="radiogroup" aria-label="أين أنت"><button type="button" role="radio" aria-checked="false" data-act="go-car">سيارة<kbd>1</kbd></button><button type="button" role="radio" aria-checked="false" data-act="go-foot">على القدمين<kbd>2</kbd></button><button type="button" role="radio" aria-checked="false" data-act="go-dive">تحت الماء<kbd>3</kbd></button></div>
+<div class="pad4" role="group" aria-label="القيادة"><button type="button" data-hold="left" aria-label="يسار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button><button type="button" data-hold="right" aria-label="يمين"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l10 8L8 20z"/></svg></button><button type="button" data-hold="down" aria-label="فرملة أو رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 10 8-10z"/></svg></button><button type="button" data-hold="up" aria-label="تسارع أو مشي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 12 6l8 10z"/></svg></button></div>
+<div id="acts" role="group" aria-label="جرّب شيئاً"><button type="button" data-act="belt" aria-pressed="false" data-for="car">حزام الأمان<kbd>B</kbd></button><button type="button" data-hold="run" data-for="foot">اركض<kbd>Shift</kbd></button><button type="button" data-hold="talk">تحدث<kbd>N</kbd></button><button type="button" data-act="voice">مدى الصوت<kbd>V</kbd></button><button type="button" data-act="radio" aria-pressed="false">اللاسلكي<kbd>R</kbd></button><button type="button" data-act="low" aria-pressed="false" data-for="car">وقود منخفض<kbd>F</kbd></button><button type="button" data-act="hit" data-for="car">حادث<kbd>X</kbd></button><button type="button" data-act="hit" data-for="foot dive">تعرّض لإصابة<kbd>X</kbd></button><button type="button" data-act="heal">إصلاح وعلاج<kbd>H</kbd></button></div>
+<div class="go"><a class="pro" href="../../hud-pro/ar/">تجربة HUD Pro</a><button type="button" id="open" data-act="menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">إعدادات الواجهة<kbd>O</kbd></button><a class="get" href="https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip">تنزيل مجاني</a></div>
+<p class="auto-on">العرض يقود وحده. استخدم الأسهم لتتولى القيادة.</p><button type="button" class="auto-off" data-act="tour">شاهد الرحلة مجدداً</button>
+</section>
+<div id="menu" role="dialog" hidden></div>
+</div>
+<main id="text" class="s-text" tabindex="-1">
+<h1>هود مجاني لسيرفرات FiveM يعمل مع Qbox و QBCore و ESX</h1>
+<p class="lead">أنت تستخدم الآن واجهة cdr_hud 1.0.1. الطريق مرسوم لهذه الصفحة. على سيرفرك تعرض الواجهة نفسها قيم اللعبة.</p>
+<p class="phone-note">على شاشة الهاتف تكون العناصر أقرب إلى بعضها مما هي عليه في اللعبة.</p>
+<div class="two">
+<section><h2>ماذا تعرض</h2><ul><li>الصحة والدرع والجوع والعطش والتحمل والأكسجين. والتوتر أيضاً إذا كان إطار العمل لديك يدعمه.</li><li>السرعة بالكيلومتر أو الميل، والغيار والوقود والمحرك وحزام الأمان.</li><li>مدى الصوت والتحدث واللاسلكي، مع <code>pma-voice</code>.</li><li>بوصلة مع اسم الشارع والمنطقة.</li><li>كل لاعب يغيّرها بالأمر <code>/hud</code>: يخفي العناصر، ويختار الحجم من 70 إلى 130% واللون وجهة الشاشة.</li><li>الإنجليزية والإيطالية والعربية، مع تخطيط من اليمين إلى اليسار.</li></ul></section>
+<section><h2>التثبيت في 3 خطوات</h2><ol><li><span>فك ضغط <code>cdr_hud.zip</code> وضع المجلد <code>cdr_hud</code> في مجلد resources. لا يحتاج إلا إلى ox_lib.</span></li><li><span>اكتب <code>ensure cdr_hud</code> في server.cfg بعد إطار العمل و ox_lib. اللغة: <code>setr ox:locale "ar"</code>.</span></li><li><span>أوقف أي هود آخر (qb-hud أو qbx_hud أو esx_hud). أعد التشغيل واكتب <code>/hud</code>.</span></li></ol><a class="buy" href="https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip">تنزيل مجاني</a></section>
+</div>
+<section><h2>ماذا يضيف HUD Pro</h2><p>واجهة cdr_hud كاملة وستبقى مجانية. أما HUD Pro فهو واجهتنا المدفوعة للسيرفرات التي تريد المزيد.</p>
+<table class="vs" role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">cdr_hud، مجاني</th><th scope="col" role="columnheader">HUD Pro، ‏19.99 €</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">الموضع</th><td role="cell">ثابت. يختار اللاعب اليسار أو اليمين.</td><td role="cell">يسحب اللاعب كل عنصر. ويمكنك قفل ما يجب أن يبقى في مكانه.</td></tr><tr role="row"><th scope="row" role="rowheader">مؤشرات الحالة</th><td role="cell">حلقات</td><td role="cell">8 أنماط</td></tr><tr role="row"><th scope="row" role="rowheader">عداد السرعة</th><td role="cell">1</td><td role="cell">7، مع دورات المحرك وعداد المسافة</td></tr><tr role="row"><th scope="row" role="rowheader">الطائرات والقوارب</th><td role="cell">بطاقة السرعة نفسها كما في السيارة</td><td role="cell">عدادات خاصة بها</td></tr><tr role="row"><th scope="row" role="rowheader">المال والوظيفة والساعة والسلاح</th><td role="cell">لا</td><td role="cell">نعم</td></tr><tr role="row"><th scope="row" role="rowheader">الإعداد الافتراضي للجميع</th><td role="cell">في config.lua</td><td role="cell">في config.lua أو بالنشر من داخل اللعبة</td></tr><tr role="row"><th scope="row" role="rowheader">الرخصة</th><td role="cell">MIT، مفتوح المصدر</td><td role="cell">مفتاح ترخيص واحد لكل سيرفر</td></tr></tbody></table>
+<p>إذا انتقلت لاحقاً، يستطيع اللاعبون استيراد إعدادات cdr_hud إلى HUD Pro.</p><p class="links"><a class="buy" href="../../hud-pro/ar/">قُد مع HUD Pro</a><a href="https://cedarscripts.gumroad.com/l/cdr-hud-pro">HUD Pro في المتجر</a></p></section>
+<div class="two">
+<section class="keys-part"><h2>مفاتيح هذا العرض</h2><dl class="keys"><div><dt><kbd>الأسهم أو WASD</kbd></dt><dd>توجيه وتسارع وفرملة</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>سيارة، على القدمين، تحت الماء</dd></div><div><dt><kbd>B</kbd></dt><dd>حزام الأمان</dd></div><div><dt><kbd>N</kbd><kbd>V</kbd><kbd>R</kbd></dt><dd>تحدث، مدى الصوت، لاسلكي</dd></div><div><dt><kbd>Shift</kbd></dt><dd>الركض على القدمين</dd></div><div><dt><kbd>F</kbd><kbd>X</kbd><kbd>H</kbd></dt><dd>وقود منخفض، حادث، إصلاح وعلاج</dd></div><div><dt><kbd>O</kbd></dt><dd>إعدادات الواجهة، و Esc يغلقها</dd></div></dl></section>
+<section><h2>الكود والمساعدة</h2><p>الكود المصدري على GitHub: <a href="https://github.com/z27mohammed/cdr_hud"><bdi>z27mohammed/cdr_hud</bdi></a></p><p>لديك سؤال؟ اسألنا على Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></section>
+</div>
+</main>
+<script type="application/json" id="strings">{"places":{"car":[["شارع الميناء","المدينة القديمة"],["طريق المنارة","الساحل"],["ممر الأرز","الغابة الشمالية"],["درب الطاحونة","الحقول الطويلة"]],"air":[["","الحقول الطويلة"],["","منعطف النهر"],["","الغابة الشمالية"]],"boat":[["","خليج المنارة"],["","جزر الأرز"]]},"say":{"start":"هذه واجهة cdr_hud المجانية على طريق مرسوم. تقود وحدها إلى أن تلمس أي زر.","belt":"بلا حزام أمان يومض الضوء بالأحمر. وفي اللعبة ينبّهك صوت خفيف أيضاً.","voice":"أحدهم يتكلم، ثم تعمل قناة لاسلكي. راقب مؤشر الصوت.","units":"بالأمر /hud يختار كل لاعب الميل أو الكيلومتر، ولوناً آخر، وما يظهر له.","low":"الوقود منخفض، فيتحول الشريط إلى الأحمر.","crash":"حادث. تنخفض الصحة والدرع وحالة المحرك.","heal":"تم الإصلاح والعلاج.","foot":"على القدمين يختفي عداد السرعة. ويظهر التحمل عندما تركض.","dive":"لا يظهر الأكسجين إلا عند الحاجة.","up":"نفد الهواء. عدنا إلى اليابسة.","yours":"القيادة لك الآن.","calm":"جهازك يطلب حركة أقل، لذلك تنتظرك السيارة. استخدم الأزرار بالأسفل."},"ui":{"back":"رجوع","close":"إغلاق","ok":"تأكيد","cancel":"إلغاء","note":"الخيارات نفسها الموجودة في السكربت. على سيرفرك يرسم ox_lib هذه القائمة.","hides":"يختفي الدرع والتوتر عند 0، ويختفي التحمل عندما يكون كاملاً، والأكسجين خارج الماء."},"hud":{"title":"الواجهة","hud_menu":"إعدادات الواجهة","group_player":"عناصر اللاعب","group_player_desc":"الصحة، الدرع، الاحتياجات، الصوت","group_vehicle":"عناصر المركبة","group_vehicle_desc":"عداد السرعة، الوقود، القير، حزام الأمان","group_general":"المظهر والوحدات","group_general_desc":"الوحدات، الحجم، اللون، التخطيط","el_health":"الصحة","el_armor":"الدرع","el_hunger":"الجوع","el_thirst":"العطش","el_stress":"التوتر","el_stamina":"التحمل","el_oxygen":"الأكسجين","el_voice":"الصوت","el_speedo":"عداد السرعة","el_fuel":"الوقود","el_gear":"القير","el_seatbelt":"حزام الأمان","el_engine":"حالة المحرك","el_compass":"البوصلة","on":"مفعّل","off":"معطّل","units":"وحدة السرعة","units_kmh":"كم/س","units_mph":"ميل/س","scale":"الحجم","scale_label":"حجم الواجهة (%)","accent":"اللون الرئيسي","accent_label":"اللون الرئيسي","layout":"التخطيط","layout_auto":"تلقائي","layout_left":"يسار","layout_right":"يمين","reset":"استعادة الإعدادات الافتراضية","reset_desc":"يعيد كل الخيارات أعلاه","reset_done":"تمت استعادة إعدادات الواجهة.","saved":"تم حفظ إعدادات الواجهة.","seatbelt_on":"حزام الأمان مربوط","seatbelt_off":"حزام الأمان محلول","kb_seatbelt":"ربط/فك حزام الأمان","cmd_help":"فتح إعدادات الواجهة","dir_n":"ش","dir_ne":"ش.شر","dir_e":"شر","dir_se":"ج.شر","dir_s":"ج","dir_sw":"ج.غ","dir_w":"غ","dir_nw":"ش.غ","unit_kmh":"كم/س","unit_mph":"ميل/س","ui_belt":"الحزام","ui_engine":"المحرك","ui_fuel":"الوقود","ui_harness":"الحزام الرباعي","ui_gear_n":"N","ui_gear_r":"R","ui_radio":"اللاسلكي","ui_voice_1":"همس","ui_voice_2":"عادي","ui_voice_3":"صراخ"},"cfg":{"defaults":{"show":{"health":true,"armor":true,"hunger":true,"thirst":true,"stress":true,"stamina":true,"oxygen":true,"voice":true,"speedo":true,"fuel":true,"gear":true,"seatbelt":true,"engine":true,"compass":true},"mph":false,"scale":100,"layout":"auto","accent":"#4fd1c5"},"hide":{"armor":true,"stress":true,"stamina":true,"oxygen":true},"interval":{"onFoot":200,"vehicle":100},"lists":{"player":["health","armor","hunger","thirst","stress","stamina","oxygen","voice","compass"],"vehicle":["speedo","fuel","gear","seatbelt","engine"],"layouts":["auto","left","right"]}}}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

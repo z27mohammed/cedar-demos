@@ -3,13 +3,13 @@ Try our FiveM scripts without installing anything.
 
 | Demo | What you can try | Script |
 |---|---|---|
-| **[HUD Pro](https://z27mohammed.github.io/cedar-demos/hud-pro/)** | drive, fly and sail with the HUD, open the editor, drag and restyle everything | [shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro) |
+| **[HUD Pro](https://z27mohammed.github.io/cedar-demos/hud-pro/)** | drive, fly and sail with the HUD, open the editor, drag and restyle everything | [shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro), [docs](https://github.com/z27mohammed/cdr_hud_pro-docs) |
 | **[cdr_hud](https://z27mohammed.github.io/cedar-demos/hud/)** | drive with the free HUD and change every setting | [free, source here](https://github.com/z27mohammed/cdr_hud) |
-| **[Cedar UI](https://z27mohammed.github.io/cedar-demos/ui/)** | 13 components, 8 skill checks, 6 themes, Lua code to copy | [shop](https://cedarscripts.gumroad.com/l/cdr-ui) |
-| **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)** | 2 of the 8 arcade games | [shop](https://cedarscripts.gumroad.com/l/cdr-arcade) |
-| **[Excavation](https://z27mohammed.github.io/cedar-demos/excavation/)** | dig, brush and restore finds of 2 collections | [shop](https://cedarscripts.gumroad.com/l/cdr-excavation) |
-| **[Paparazzi](https://z27mohammed.github.io/cedar-demos/paparazzi/)** | camera, tips board and gallery with 2 celebrities | [shop](https://cedarscripts.gumroad.com/l/cdr-paparazzi) |
-| **[Busking Pro](https://z27mohammed.github.io/cedar-demos/busking/)** | 2 of the 6 songs | [shop](https://cedarscripts.gumroad.com/l/cdr-busking-pro) |
+| **[Cedar UI](https://z27mohammed.github.io/cedar-demos/ui/)** | 13 components, 8 skill checks, 6 themes, Lua code to copy | [shop](https://cedarscripts.gumroad.com/l/cdr-ui), [docs](https://github.com/z27mohammed/cdr_ui-docs) |
+| **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)** | 2 of the 8 arcade games | [shop](https://cedarscripts.gumroad.com/l/cdr-arcade), [docs](https://github.com/z27mohammed/cdr_arcade-docs) |
+| **[Excavation](https://z27mohammed.github.io/cedar-demos/excavation/)** | dig, brush and restore finds of 2 collections | [shop](https://cedarscripts.gumroad.com/l/cdr-excavation), [docs](https://github.com/z27mohammed/cdr_excavation-docs) |
+| **[Paparazzi](https://z27mohammed.github.io/cedar-demos/paparazzi/)** | camera, tips board and gallery with 2 celebrities | [shop](https://cedarscripts.gumroad.com/l/cdr-paparazzi), [docs](https://github.com/z27mohammed/cdr_paparazzi-docs) |
+| **[Busking Pro](https://z27mohammed.github.io/cedar-demos/busking/)** | 2 of the 6 songs | [shop](https://cedarscripts.gumroad.com/l/cdr-busking-pro), [docs](https://github.com/z27mohammed/cdr_busking_pro-docs) |
 | **[cdr_fireworks](https://z27mohammed.github.io/cedar-demos/fireworks/)** | watch the New Year show, build your own and copy it as text | [free, source here](https://github.com/z27mohammed/cdr_fireworks) |
 | **[cdr_loading](https://z27mohammed.github.io/cedar-demos/loading/)** | the loading screen you can play | [free, source here](https://github.com/z27mohammed/cdr_loading) |
 

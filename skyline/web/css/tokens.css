@@ -1,0 +1,35 @@
+/* Change the look here. The inks of the game are in js/label.js. */
+@font-face { font-family: Lalezar; src: url(../fonts/lalezar.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Lalezar; src: url(../fonts/lalezar-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Lalezar; src: url(../fonts/lalezar-ar.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC; }
+@font-face { font-family: Jost; font-weight: 100 900; src: url(../fonts/jost.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Jost; font-weight: 100 900; src: url(../fonts/jost-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Tajawal; font-weight: 400; src: url(../fonts/tajawal-400.woff2) format('woff2'); }
+@font-face { font-family: Tajawal; font-weight: 500; src: url(../fonts/tajawal-500.woff2) format('woff2'); }
+@font-face { font-family: Tajawal; font-weight: 700; src: url(../fonts/tajawal-700.woff2) format('woff2'); }
+
+:root {
+  --ink: #14231f;          /* outlines and text on paper */
+  --board: #24524a;        /* the box */
+  --board-lo: #183b35;     /* sunken parts */
+  --board-hi: #31685e;
+  --paper: #e4ebdc;        /* slips, lists */
+  --paper-lo: #cdd8c6;
+  --paper-ink-2: #46584f;  /* quiet text on paper */
+  --tomato: #e2492f;
+  --mustard: #f3b72f;
+  --stock: #f4b3a2;        /* top band: the paper of the label */
+  --stock-ink: #27323f;
+  --striker: #59302b;      /* the rough strip of a matchbox */
+  --on-board: #eaf0e2;
+  --on-board-2: #b4cabd;
+
+  --display: Lalezar, Tajawal, serif;
+  --text: Jost, Tajawal, sans-serif;
+
+  --line: .22rem;          /* ink outline */
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --slide: 520ms;
+}
+/* Everything is sized in rem and the root follows the window: 16 px at 1080p. */
+html { font-size: clamp(11px, min(1.4815vh, 1.18vw), 32px); }

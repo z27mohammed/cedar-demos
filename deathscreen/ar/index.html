@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شاشة موت مجانية لسيرفرات FiveM تعمل مع Qbox و QBCore و ESX: جرّبها في متصفحك</title>
+<meta name="description" content="سكربت شاشة موت فايف ام مجاني مع عدّاد نزيف وطلب مسعف وإنعاش في المستشفى، يعمل مع Qbox و QBCore و ESX. جرّب cdr_deathscreen هنا ثم نزّله من GitHub.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/deathscreen/ar/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/deathscreen/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/deathscreen/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="شاشة موت مجانية لسيرفرات FiveM تعمل مع Qbox و QBCore و ESX: جرّبها في متصفحك">
+<meta property="og:description" content="سكربت شاشة موت فايف ام مجاني مع عدّاد نزيف وطلب مسعف وإنعاش في المستشفى، يعمل مع Qbox و QBCore و ESX. جرّب cdr_deathscreen هنا ثم نزّله من GitHub.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/deathscreen/ar/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/deathscreen/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="واجهة cdr_deathscreen المجانية فوق طريق مرسوم في الليل">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#12262c">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">انتقل إلى النص</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="العروض"><a href="../../hud-pro/ar/">HUD Pro</a><a href="../../hud/ar/">هود مجاني</a><a href="../../deathscreen/ar/" aria-current="page">شاشة الموت</a><a href="../../ui/ar/">Cedar UI</a><a href="../../arcade/?lang=ar">Arcade</a><a href="../../fireworks/ar/">الألعاب النارية</a><a href="../../excavation/ar/">Excavation</a><a href="../../paparazzi/ar/">Paparazzi</a><a href="../../busking/ar/">Busking</a><a href="../../loading/?lang=ar">شاشة التحميل</a></nav><nav class="s-langs" aria-label="اللغة"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ar" hreflang="ar" href="../ar/" aria-current="true">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><iframe id="screen" src="../screen/" title="شاشة الموت من cdr_deathscreen"></iframe></div>
+<section id="dock" aria-label="جرّب شاشة الموت">
+<div class="words"><p id="say" role="status">طريق في الليل. بعد ثانية تسوء الأمور.</p><p class="fast">الوقت هنا أسرع 6 مرات من اللعبة.</p></div>
+<div class="row"><button type="button" id="call" aria-disabled="true"><kbd>E</kbd>اضغط مطولاً: مسعف</button><button type="button" id="respawn" aria-disabled="true"><kbd>G</kbd>إنعاش</button><span class="gap"></span><button type="button" role="switch" id="medics" aria-checked="true">مسعفون في الخدمة</button><button type="button" role="switch" id="fee" aria-checked="false">رسوم المستشفى</button><label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c6 5.500 6 13.500 0 19-6-5.500-6-13.500 0-19z"/></svg><span>لغة الشاشة</span><select id="lang"><option value="en" lang="en">English</option><option value="it" lang="it">Italiano</option><option value="ar" lang="ar" selected>العربية</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt-br" lang="pt-br">Português (Brasil)</option><option value="tr" lang="tr">Türkçe</option><option value="pl" lang="pl">Polski</option><option value="nl" lang="nl">Nederlands</option></select></label><button type="button" id="again"><kbd>R</kbd>اسقط مرة أخرى</button></div>
+<a class="get" href="https://github.com/z27mohammed/cdr_deathscreen">مجاني على GitHub</a>
+</section>
+</div>
+<main id="text" class="s-text" tabindex="-1">
+<h1>شاشة موت مجانية لسيرفرات FiveM تعمل مع Qbox و QBCore و ESX</h1>
+<p class="lead">تُظهر cdr_deathscreen للاعب المصاب كم بقي له من الوقت وماذا يمكنه أن يفعل: طلب مسعف، أو الإنعاش في أقرب مستشفى.</p>
+<p class="small">ما تراه في الأعلى هو واجهة الإصدار 1.1.1 كما هي في ملف التنزيل. أما الطريق والمستشفى فرسمناهما لهذه الصفحة. على سيرفرك يرسم ox_lib الإشعارات التي تظهر في الزاوية.</p>
+<p class="small phone-note">على الهاتف تكون الحروف أكبر مما هي في اللعبة حتى تسهل قراءتها.</p>
+<p class="links"><a class="buy" href="https://github.com/z27mohammed/cdr_deathscreen">مجاني على GitHub</a><a href="https://github.com/z27mohammed/cdr_deathscreen/releases/latest/download/cdr_deathscreen.zip">تنزيل الملف المضغوط</a></p>
+<div class="two">
+<section><h2>ماذا تفعل</h2><ul><li>حلقة تعدّ الوقت المتبقي قبل الموت نزفاً، وهو 5 دقائق افتراضياً. عند الصفر يستيقظ اللاعب في أقرب مستشفى.</li><li>اضغط مطولاً على <code>E</code> لطلب مسعف. يُرسل البلاغ عبر <code>ps-dispatch</code> أو <code>cd_dispatch</code> أو <code>qs-dispatch</code>. ومن دونها يصل إلى كل مسعف في الخدمة إشعار وعلامة على الخريطة.</li><li>يتاح الإنعاش بعد 60 ثانية، أو فوراً إذا لم يكن هناك مسعف في الخدمة.</li><li>رسوم للمستشفى إذا أردت. وهي متوقفة افتراضياً.</li><li>السيرفر هو من يتحقق من المهلة والرسوم، وليس جهاز اللاعب.</li><li>عشر لغات، والعربية من اليمين إلى اليسار.</li></ul></section>
+<section><h2>التثبيت في 3 خطوات</h2><ol><li><span>فك ضغط <code>cdr_deathscreen.zip</code> وضع المجلد <code>cdr_deathscreen</code> في مجلد resources. لا يحتاج إلا إلى ox_lib.</span></li><li><span>اكتب <code>ensure cdr_deathscreen</code> في server.cfg بعد إطار العمل و ox_lib. اللغة: <code>setr ox:locale "ar"</code>.</span></li><li><span>احتفظ بالسكربت الطبي لديك. إذا كان يعرض نص موت خاصاً به أو له مفتاح إنعاش، فأوقفهما من إعداداته. ومع <code>esx_death</code> تبقى شاشتنا متوقفة لأن له شاشته الخاصة.</span></li></ol></section>
+</div>
+<div class="two">
+<section class="keys-part"><h2>مفاتيح هذا العرض</h2><dl class="keys"><div><dt><kbd>E</kbd></dt><dd>ضغط مطوّل: طلب مسعف</dd></div><div><dt><kbd>G</kbd></dt><dd>الإنعاش عندما يصبح متاحاً</dd></div><div><dt><kbd>R</kbd></dt><dd>السقوط مرة أخرى، في هذا العرض فقط</dd></div></dl></section>
+<section><h2>الكود والمساعدة</h2><p>رخصة MIT، بلا مفتاح، والكود كامل على GitHub: <a href="https://github.com/z27mohammed/cdr_deathscreen"><bdi>z27mohammed/cdr_deathscreen</bdi></a></p><p>لديك سؤال؟ اسألنا على Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></section>
+</div>
+<p class="quiet">تريد أيضاً قوائم وإشعارات وأشرطة تقدم جميلة؟ <a href="../../ui/ar/">جرّب Cedar UI، مجموعة الواجهات المدفوعة لدينا</a></p>
+</main>
+<script type="application/json" id="strings">{"up":"طريق في الليل. بعد ثانية تسوء الأمور.","down":"أنت مصاب. اضغط مطولاً على E لطلب مسعف، أو انتظر حتى يتاح الإنعاش.","none":"لا يوجد مسعف في الخدمة، لذلك يمكنك الإنعاش فوراً. اضغط G.","ready":"الإنعاش متاح الآن. اضغط G أو انقر الزر في الصورة.","early":"ليس بعد. راقب السطر تحت الزر، فهو يعدّ الوقت المتبقي.","calling":"جارٍ طلب المسعف...","called":"المسعف في الطريق. انتظر بضع ثوانٍ، أو اختر الإنعاش عندما يُفتح الزر.","both":"المسعف في الطريق، ويمكنك أيضاً الإنعاش الآن بالمفتاح G. القرار لك.","nobody":"وصل الطلب، لكن لا أحد في الخدمة. اضغط G للإنعاش.","late":"لم يكن أحد في الخدمة عندما اتصلت، لذلك لن يأتي أحد. اختر الإنعاش عندما يُفتح الزر.","leaving":"إلى أقرب مستشفى...","revived":"أعادك المسعف إلى قدميك. بلا مستشفى وبلا رسوم.","respawned":"استيقظت في أقرب مستشفى.","paid":"استيقظت في أقرب مستشفى ودُفعت الرسوم.","bled":"انتهى الوقت، فنقلك السكربت إلى المستشفى تلقائياً."}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

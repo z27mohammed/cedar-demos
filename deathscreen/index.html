@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free FiveM death screen for Qbox, QBCore and ESX: try it in your browser</title>
+<meta name="description" content="Free FiveM death screen with a bleed-out timer, medic call and hospital respawn, for Qbox, QBCore and ESX. Try cdr_deathscreen here, then get it on GitHub.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/deathscreen/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/deathscreen/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Free FiveM death screen for Qbox, QBCore and ESX: try it in your browser">
+<meta property="og:description" content="Free FiveM death screen with a bleed-out timer, medic call and hospital respawn, for Qbox, QBCore and ESX. Try cdr_deathscreen here, then get it on GitHub.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/deathscreen/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The free cdr_deathscreen interface over a drawn road at night">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/demo.css">
+<meta name="theme-color" content="#12262c">
+<script>{const l=new URLSearchParams(location.search).get('lang');if(l==='it'||l==='ar')location.replace(l+'/')}</script>
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Skip to the text</a><header class="s-top"><a class="s-brand" href="../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demos"><a href="../hud-pro/">HUD Pro</a><a href="../hud/">Free HUD</a><a href="../deathscreen/" aria-current="page">Death screen</a><a href="../ui/">Cedar UI</a><a href="../arcade/">Arcade</a><a href="../fireworks/">Fireworks</a><a href="../excavation/">Excavation</a><a href="../paparazzi/">Paparazzi</a><a href="../busking/">Busking</a><a href="../loading/">Loading screen</a></nav><nav class="s-langs" aria-label="Language"><a lang="en" hreflang="en" href="./" aria-current="true">English</a><a lang="it" hreflang="it" href="it/">Italiano</a><a lang="ar" hreflang="ar" href="ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><iframe id="screen" src="screen/" title="Death screen of cdr_deathscreen"></iframe></div>
+<section id="dock" aria-label="Try the death screen">
+<div class="words"><p id="say" role="status">A road at night. This ends badly in a second.</p><p class="fast">Time runs 6 times faster here than in the game.</p></div>
+<div class="row"><button type="button" id="call" aria-disabled="true"><kbd>E</kbd>Hold: call a medic</button><button type="button" id="respawn" aria-disabled="true"><kbd>G</kbd>Respawn</button><span class="gap"></span><button type="button" role="switch" id="medics" aria-checked="true">Medics on duty</button><button type="button" role="switch" id="fee" aria-checked="false">Hospital fee</button><label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c6 5.500 6 13.500 0 19-6-5.500-6-13.500 0-19z"/></svg><span>Screen language</span><select id="lang"><option value="en" lang="en" selected>English</option><option value="it" lang="it">Italiano</option><option value="ar" lang="ar">العربية</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt-br" lang="pt-br">Português (Brasil)</option><option value="tr" lang="tr">Türkçe</option><option value="pl" lang="pl">Polski</option><option value="nl" lang="nl">Nederlands</option></select></label><button type="button" id="again"><kbd>R</kbd>Go down again</button></div>
+<a class="get" href="https://github.com/z27mohammed/cdr_deathscreen">Free on GitHub</a>
+</section>
+</div>
+<main id="text" class="s-text" tabindex="-1">
+<h1>Free FiveM death screen for Qbox, QBCore and ESX</h1>
+<p class="lead">cdr_deathscreen shows a player who is down how much time is left and what he can do: call a medic, or respawn at the nearest hospital.</p>
+<p class="small">Above you see the interface of version 1.1.1, as it is in the download. We drew the road and the hospital for this page. On your server ox_lib draws the notices in the corner.</p>
+<p class="small phone-note">On a phone the letters are bigger than in the game, so you can read them.</p>
+<p class="links"><a class="buy" href="https://github.com/z27mohammed/cdr_deathscreen">Free on GitHub</a><a href="https://github.com/z27mohammed/cdr_deathscreen/releases/latest/download/cdr_deathscreen.zip">Download the zip</a></p>
+<div class="two">
+<section><h2>What it does</h2><ul><li>A ring counts down the time until the player bleeds out, 5 minutes by default. At zero he wakes up at the nearest hospital.</li><li>Hold <code>E</code> to call a medic. The alert goes out through <code>ps-dispatch</code>, <code>cd_dispatch</code> or <code>qs-dispatch</code>. Without them, every medic on duty gets a notice and a mark on the map.</li><li>Respawn unlocks after 60 seconds, or right away when no medic is on duty.</li><li>A hospital fee if you want one. It is off by default.</li><li>The server checks the delay and the fee, not the player's game.</li><li>Ten languages. Arabic runs from right to left.</li></ul></section>
+<section><h2>Install in 3 steps</h2><ol><li><span>Unpack <code>cdr_deathscreen.zip</code> and put the folder <code>cdr_deathscreen</code> in your resources. It needs ox_lib and nothing else.</span></li><li><span>Write <code>ensure cdr_deathscreen</code> in server.cfg, after your framework and ox_lib. Language: <code>setr ox:locale "en"</code>.</span></li><li><span>Keep your medical script. If it draws its own death text or has its own respawn key, turn those off there. With <code>esx_death</code> our screen stays off, because that script brings its own.</span></li></ol></section>
+</div>
+<div class="two">
+<section class="keys-part"><h2>Keys in this demo</h2><dl class="keys"><div><dt><kbd>E</kbd></dt><dd>hold: call a medic</dd></div><div><dt><kbd>G</kbd></dt><dd>respawn, once it is unlocked</dd></div><div><dt><kbd>R</kbd></dt><dd>go down again, only in this demo</dd></div></dl></section>
+<section><h2>Source and help</h2><p>MIT licence, no key, complete source on GitHub: <a href="https://github.com/z27mohammed/cdr_deathscreen"><bdi>z27mohammed/cdr_deathscreen</bdi></a></p><p>Questions? Ask us on Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></section>
+</div>
+<p class="quiet">Do you want menus, notifications and progress bars that look good too? <a href="../ui/">Try Cedar UI, our paid interface kit</a></p>
+</main>
+<script type="application/json" id="strings">{"up":"A road at night. This ends badly in a second.","down":"You are down. Hold E to call a medic, or wait until you can respawn.","none":"No medic is on duty, so you can respawn right away. Press G.","ready":"You can respawn now. Press G, or click the button in the picture.","early":"Not yet. Watch the line under the button: it counts down to your respawn.","calling":"Calling a medic...","called":"A medic is coming. Wait a few seconds, or respawn when the button unlocks.","both":"A medic is coming, and you can already respawn with G. Your choice.","nobody":"The call went out, but nobody is on duty. Press G to respawn.","late":"Nobody was on duty when you called, so nobody comes. Respawn as soon as the button unlocks.","leaving":"Off to the nearest hospital...","revived":"A medic got you back on your feet. No hospital, no fee.","respawned":"You woke up at the nearest hospital.","paid":"You woke up at the nearest hospital, and the fee is paid.","bled":"Time ran out, so the script brought you to the hospital by itself."}</script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

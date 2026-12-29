@@ -5,6 +5,7 @@ Try our FiveM scripts without installing anything.
 |---|---|---|
 | **[HUD Pro](https://z27mohammed.github.io/cedar-demos/hud-pro/)** | drive, fly and sail with the HUD, open the editor, drag and restyle everything | [shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro), [docs](https://github.com/z27mohammed/cdr_hud_pro-docs) |
 | **[cdr_hud](https://z27mohammed.github.io/cedar-demos/hud/)** | drive with the free HUD and change every setting | [free, source here](https://github.com/z27mohammed/cdr_hud) |
+| **[cdr_deathscreen](https://z27mohammed.github.io/cedar-demos/deathscreen/)** | go down, call a medic, respawn, in ten languages | [free, source here](https://github.com/z27mohammed/cdr_deathscreen) |
 | **[Cedar UI](https://z27mohammed.github.io/cedar-demos/ui/)** | 13 components, 8 skill checks, 6 themes, Lua code to copy | [shop](https://cedarscripts.gumroad.com/l/cdr-ui), [docs](https://github.com/z27mohammed/cdr_ui-docs) |
 | **[Cedar Arcade](https://z27mohammed.github.io/cedar-demos/arcade/)** | 2 of the 8 arcade games | [shop](https://cedarscripts.gumroad.com/l/cdr-arcade), [docs](https://github.com/z27mohammed/cdr_arcade-docs) |
 | **[Excavation](https://z27mohammed.github.io/cedar-demos/excavation/)** | dig, brush and restore finds of 2 collections | [shop](https://cedarscripts.gumroad.com/l/cdr-excavation), [docs](https://github.com/z27mohammed/cdr_excavation-docs) |
@@ -18,6 +19,6 @@ Try our FiveM scripts without installing anything.
 
 Every demo is in English, Italian and Arabic.
 
-The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_hud, cdr_loading, cdr_fireworks, cdr_skyline, cdr_pocket and cdr_chat are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
+The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_hud, cdr_deathscreen, cdr_loading, cdr_fireworks, cdr_skyline, cdr_pocket and cdr_chat are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
 
 Support: https://discord.gg/N7MJxzhPAS

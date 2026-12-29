@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schermata di morte gratis per FiveM (Qbox, QBCore, ESX): provala nel browser</title>
+<meta name="description" content="Death screen gratis per FiveM con timer di dissanguamento, chiamata ai medici e rinascita in ospedale, per Qbox, QBCore ed ESX. Prova cdr_deathscreen qui e scaricalo da GitHub.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/deathscreen/it/">
+<link rel="alternate" hreflang="en" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<link rel="alternate" hreflang="it" href="https://z27mohammed.github.io/cedar-demos/deathscreen/it/">
+<link rel="alternate" hreflang="ar" href="https://z27mohammed.github.io/cedar-demos/deathscreen/ar/">
+<link rel="alternate" hreflang="x-default" href="https://z27mohammed.github.io/cedar-demos/deathscreen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cedar Scripts">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Schermata di morte gratis per FiveM (Qbox, QBCore, ESX): provala nel browser">
+<meta property="og:description" content="Death screen gratis per FiveM con timer di dissanguamento, chiamata ai medici e rinascita in ospedale, per Qbox, QBCore ed ESX. Prova cdr_deathscreen qui e scaricalo da GitHub.">
+<meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/deathscreen/it/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/deathscreen/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L&#x27;interfaccia del cdr_deathscreen gratuito sopra una strada disegnata di notte">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/demo.css">
+<meta name="theme-color" content="#12262c">
+</head>
+<body>
+<div class="first">
+<a class="s-skip" href="#text">Vai al testo</a><header class="s-top"><a class="s-brand" href="../../"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H3.500c.6-2 2.800-3.200 5.500-3.300-2.200-.1-4-.4-4.700-1 .7-1.700 2.700-2.700 5-2.800-1.600-.2-2.900-.5-3.400-1 .6-1.400 2-2.200 3.600-2.400-.9-.2-1.600-.5-1.900-.9C8.200 5 9.900 3.500 12 2.500c2.100 1 3.800 2.500 4.400 4.100-.3.400-1 .7-1.900.9 1.600.2 3 1 3.600 2.400-.5.5-1.800.8-3.400 1 2.300.1 4.300 1.100 5 2.800-.7.6-2.500.9-4.700 1 2.700.1 4.900 1.300 5.500 3.300H13v3z"/></svg><span>Cedar Scripts</span></a><nav class="s-demos" aria-label="Demo"><a href="../../hud-pro/it/">HUD Pro</a><a href="../../hud/it/">HUD gratis</a><a href="../../deathscreen/it/" aria-current="page">Schermata di morte</a><a href="../../ui/it/">Cedar UI</a><a href="../../arcade/?lang=it">Arcade</a><a href="../../fireworks/it/">Fuochi d&#x27;artificio</a><a href="../../excavation/it/">Excavation</a><a href="../../paparazzi/it/">Paparazzi</a><a href="../../busking/it/">Busking</a><a href="../../loading/?lang=it">Caricamento</a></nav><nav class="s-langs" aria-label="Lingua"><a lang="en" hreflang="en" href="../">English</a><a lang="it" hreflang="it" href="../it/" aria-current="true">Italiano</a><a lang="ar" hreflang="ar" href="../ar/">العربية</a></nav></header><script>{const a=document.querySelector(".s-demos [aria-current]"),n=a&&a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2};if(a){f();document.fonts.ready.then(f);addEventListener("resize",f)}}</script>
+<div id="stage"><iframe id="screen" src="../screen/" title="Schermata di morte di cdr_deathscreen"></iframe></div>
+<section id="dock" aria-label="Prova la schermata di morte">
+<div class="words"><p id="say" role="status">Una strada di notte. Tra un secondo finisce male.</p><p class="fast">Qui il tempo scorre 6 volte più veloce che nel gioco.</p></div>
+<div class="row"><button type="button" id="call" aria-disabled="true"><kbd>E</kbd>Tieni premuto: medico</button><button type="button" id="respawn" aria-disabled="true"><kbd>G</kbd>Rinasci</button><span class="gap"></span><button type="button" role="switch" id="medics" aria-checked="true">Medici in servizio</button><button type="button" role="switch" id="fee" aria-checked="false">Costo ospedale</button><label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c6 5.500 6 13.500 0 19-6-5.500-6-13.500 0-19z"/></svg><span>Lingua della schermata</span><select id="lang"><option value="en" lang="en">English</option><option value="it" lang="it" selected>Italiano</option><option value="ar" lang="ar">العربية</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt-br" lang="pt-br">Português (Brasil)</option><option value="tr" lang="tr">Türkçe</option><option value="pl" lang="pl">Polski</option><option value="nl" lang="nl">Nederlands</option></select></label><button type="button" id="again"><kbd>R</kbd>Vai di nuovo a terra</button></div>
+<a class="get" href="https://github.com/z27mohammed/cdr_deathscreen">Gratis su GitHub</a>
+</section>
+</div>
+<main id="text" class="s-text" tabindex="-1">
+<h1>Schermata di morte gratis per FiveM: Qbox, QBCore ed ESX</h1>
+<p class="lead">cdr_deathscreen mostra a chi è a terra quanto tempo gli resta e cosa può fare: chiamare un medico o rinascere all&#x27;ospedale più vicino.</p>
+<p class="small">Qui sopra vedi l&#x27;interfaccia della versione 1.1.1, la stessa del download. La strada e l&#x27;ospedale li abbiamo disegnati per questa pagina. Sul tuo server gli avvisi nell&#x27;angolo li disegna ox_lib.</p>
+<p class="small phone-note">Sul telefono le scritte sono più grandi che nel gioco, così riesci a leggerle.</p>
+<p class="links"><a class="buy" href="https://github.com/z27mohammed/cdr_deathscreen">Gratis su GitHub</a><a href="https://github.com/z27mohammed/cdr_deathscreen/releases/latest/download/cdr_deathscreen.zip">Scarica lo zip</a></p>
+<div class="two">
+<section><h2>Cosa fa</h2><ul><li>Un anello mostra il tempo che resta prima di morire dissanguati, 5 minuti di base. A zero il giocatore si risveglia all'ospedale più vicino.</li><li>Tieni premuto <code>E</code> per chiamare un medico. L'avviso passa da <code>ps-dispatch</code>, <code>cd_dispatch</code> o <code>qs-dispatch</code>. Se non ci sono, ogni medico in servizio riceve una notifica e un segno sulla mappa.</li><li>La rinascita si sblocca dopo 60 secondi, o subito se nessun medico è in servizio.</li><li>Un costo per l'ospedale, se lo vuoi. Di base è spento.</li><li>Attesa e costo li controlla il server, non il gioco del giocatore.</li><li>Dieci lingue. L'arabo va da destra a sinistra.</li></ul></section>
+<section><h2>Installazione in 3 passi</h2><ol><li><span>Estrai <code>cdr_deathscreen.zip</code> e metti la cartella <code>cdr_deathscreen</code> tra le tue risorse. Serve solo ox_lib.</span></li><li><span>Scrivi <code>ensure cdr_deathscreen</code> in server.cfg, dopo il framework e ox_lib. Lingua: <code>setr ox:locale "it"</code>.</span></li><li><span>Tieni il tuo script medico. Se mostra un suo testo di morte o ha un suo tasto per rinascere, disattivali lì. Con <code>esx_death</code> la nostra schermata resta spenta, perché quello script ha già la sua.</span></li></ol></section>
+</div>
+<div class="two">
+<section class="keys-part"><h2>Tasti di questa demo</h2><dl class="keys"><div><dt><kbd>E</kbd></dt><dd>tieni premuto: chiama un medico</dd></div><div><dt><kbd>G</kbd></dt><dd>rinasci, quando è sbloccato</dd></div><div><dt><kbd>R</kbd></dt><dd>di nuovo a terra, solo in questa demo</dd></div></dl></section>
+<section><h2>Codice e assistenza</h2><p>Licenza MIT, senza chiave, codice completo su GitHub: <a href="https://github.com/z27mohammed/cdr_deathscreen"><bdi>z27mohammed/cdr_deathscreen</bdi></a></p><p>Domande? Scrivici su Discord: <a href="https://discord.gg/N7MJxzhPAS"><bdi>discord.gg/N7MJxzhPAS</bdi></a></p></section>
+</div>
+<p class="quiet">Vuoi belli anche i menu, le notifiche e le barre di avanzamento? <a href="../../ui/it/">Prova Cedar UI, il nostro kit di interfaccia a pagamento</a></p>
+</main>
+<script type="application/json" id="strings">{"up":"Una strada di notte. Tra un secondo finisce male.","down":"Sei a terra. Tieni premuto E per chiamare un medico, o aspetta di poter rinascere.","none":"Nessun medico in servizio, quindi puoi rinascere subito. Premi G.","ready":"Ora puoi rinascere. Premi G o clicca il pulsante nell'immagine.","early":"Non ancora. Guarda la riga sotto il pulsante: conta il tempo che manca.","calling":"Chiamata al medico...","called":"Il medico sta arrivando. Aspetta qualche secondo, o rinasci quando il pulsante si sblocca.","both":"Il medico sta arrivando, ma puoi già rinascere con G. Scegli tu.","nobody":"La chiamata è partita, ma nessuno è in servizio. Premi G per rinascere.","late":"Quando hai chiamato nessuno era in servizio, quindi non arriva nessuno. Rinasci appena il pulsante si sblocca.","leaving":"Si va all'ospedale più vicino...","revived":"Un medico ti ha rimesso in piedi. Niente ospedale, niente costi.","respawned":"Ti sei svegliato all'ospedale più vicino.","paid":"Ti sei svegliato all'ospedale più vicino e hai pagato il conto.","bled":"Tempo scaduto: lo script ti ha portato da solo in ospedale."}</script>
+<script type="module" src="../demo.js"></script>
+</body>
+</html>

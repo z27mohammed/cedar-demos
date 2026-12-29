@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free LB Phone and sd-phone app for FiveM: play Skyline Crew in your browser</title>
+<meta name="description" content="Stack floors with the crane on your phone. A free, open source phone game for LB Phone and sd-phone on Qbox, QBCore and ESX servers, with leaderboards and scores checked by the server."><link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/pocket/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cedar Scripts"><meta property="og:title" content="Free LB Phone and sd-phone app for FiveM: play Skyline Crew in your browser"><meta property="og:description" content="Stack floors with the crane on your phone. A free, open source phone game for LB Phone and sd-phone on Qbox, QBCore and ESX servers, with leaderboards and scores checked by the server."><meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/pocket/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/pocket/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<!-- Plays the phone: a frame of our own, a clock, a home bar, and what the documented interface of the phones does with an app:
+     names in the page, body made visible, data-theme, "componentsLoaded", messages. ?w=390&h=844 (screen) &scale=1 &theme=dark &lang=de &fill -->
+<style>
+@font-face { font-family: Jost; font-weight: 100 900; src: url(app/web/fonts/jost.woff2) format('woff2'); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(160deg, #dfe5d8, #b9c6bb); font: 600 15px/1.2 Jost, sans-serif; color: #14231f; }
+#phone { position: absolute; top: 50%; left: 50%; box-sizing: content-box; border: 11px solid #20262a; border-radius: 46px; background: #20262a; box-shadow: 0 0 0 2px #59646a, 0 22px 50px rgba(20, 35, 31, .35); transform-origin: 50% 50%; }
+#screen { position: absolute; inset: 0; border-radius: 35px; overflow: hidden; background: #24524a; } iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#bar, #home { position: absolute; z-index: 2; inset-inline: 0; pointer-events: none; color: #111; } .dark #bar, .dark #home { color: #fff; }
+#bar { top: 0; display: flex; justify-content: space-between; padding: 1.05em 2em 0; } #bar i { display: block; width: 1.6em; height: .8em; border: 2px solid; border-radius: 3px; box-sizing: border-box; box-shadow: inset 0 0 0 2px transparent, inset 1.1em 0 0 currentColor; }
+#home { bottom: .55em; } #home::before { content: ''; display: block; width: 36%; height: .33em; margin: auto; border-radius: 1em; background: currentColor; }
+#off { position: absolute; inset: 0; z-index: 3; display: none; background: #101416; } .away #off { display: block; }
+#lang { position: fixed; inset: auto auto 10px 10px; font: 500 15px Jost, sans-serif; padding: 6px; background: #e4ebdc; color: #14231f; border: 2px solid #14231f; }
+#more { position: fixed; z-index: 9; inset: auto .5rem .5rem auto; display: flex; gap: .4rem; font: 500 14px Jost, Tajawal, sans-serif; } #more a { background: #e4ebdc; color: #14231f; border: 2px solid #14231f; padding: 3px 8px; text-decoration: none; } #more a:hover, #more a:focus-visible { background: #14231f; color: #e4ebdc; }
+</style>
+</head>
+<body>
+<div id="phone"><div id="screen"><iframe title="Skyline Crew" allow="autoplay"></iframe><div id="bar"><span>12:40</span><i></i></div><div id="home"></div><div id="off"></div></div></div>
+<nav id="more"><a href="https://z27mohammed.github.io/cedar-demos/">All demos</a><a href="https://github.com/z27mohammed/cdr_pocket">Free on GitHub</a></nav>
+<select id="lang" aria-label="Language"></select>
+<script>
+const q = new URLSearchParams(location.search), W = +(q.get('w') || 390), H = +(q.get('h') || 844), $ = (s) => document.querySelector(s), phone = $('#phone'), frame = $('iframe');
+const LANGS = { en: 'English', it: 'Italiano', ar: 'العربية', de: 'Deutsch', fr: 'Français', es: 'Español', 'pt-br': 'Português', tr: 'Türkçe', pl: 'Polski', nl: 'Nederlands' };
+phone.style.width = W + 'px'; phone.style.height = H + 'px'; $('#bar').style.fontSize = $('#home').style.fontSize = W * 0.041 + 'px';
+// the phone stands in the middle; where the window is too narrow for the language box and the links beside it, they get a strip below it
+const fit = () => {
+  const size = (h) => Math.min(1.4, h / (H + 44), innerWidth / (W + 30)), strip = !q.has('fill') && innerWidth - (W + 22) * size(innerHeight) < 440 ? 46 : 0;
+  phone.style.top = (innerHeight - strip) / 2 + 'px'; phone.style.transform = `translate(-50%, -50%) scale(${q.get('scale') || size(innerHeight - strip)})`;
+}; fit(); addEventListener('resize', fit);
+const theme = (t) => { document.body.classList.toggle('dark', t === 'dark'); frame.contentDocument.body.dataset.theme = t; };
+globalThis.Phone = { theme, frame,
+  send: (m) => frame.contentWindow.postMessage(m, '*'),
+  app(open) { document.body.classList.toggle('away', !open); this.send({ action: open ? 'show' : 'hide' }); if (!open) frame.contentWindow.Demo.closed(); },
+  load() { frame.src = `app/web/index.html?${new URLSearchParams([...q].filter(([k]) => ['lang', 'fill', 'calm'].includes(k)))}`; } };
+frame.addEventListener('load', () => { const w = frame.contentWindow; w.resourceName = 'cdr_pocket'; w.appName = 'Skyline Crew'; w.appIdentifier = 'cdr_pocket'; w.document.body.style.visibility = 'visible'; theme(q.get('theme') || 'light'); w.componentsLoaded = true; w.postMessage('componentsLoaded', '*'); });
+if (q.has('bare')) { document.documentElement.style.background = document.body.style.background = 'none'; phone.style.boxShadow = '0 0 0 2px #59646a, 0 14px 30px rgba(20, 35, 31, .4)'; }      // for pictures: no background
+const pick = $('#lang'); for (const [k, v] of Object.entries(LANGS)) pick.add(new Option(v, k)); if (q.has('fill')) pick.remove();
+const asked = (q.get('lang') || navigator.language || 'en').toLowerCase(); pick.value = LANGS[asked] ? asked : asked.startsWith('pt') ? 'pt-br' : LANGS[asked.slice(0, 2)] ? asked.slice(0, 2) : 'en'; if (!q.has('lang')) q.set('lang', pick.value);
+pick.addEventListener('change', () => { q.set('lang', pick.value); Phone.load(); });
+document.addEventListener('visibilitychange', () => { if (!q.has('fill')) Phone.app(!document.hidden); });
+Phone.load();
+</script>
+</body>
+</html>

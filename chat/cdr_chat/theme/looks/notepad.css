@@ -1,0 +1,62 @@
+/* notepad: the yellow pad of a detective. Typed letters on ruled lines, the lines are drawn by every message itself (--cdr-row). */
+@font-face { font-family: "cdr notepad"; font-weight: 400; font-display: swap; src: url(../fonts/courier-400.woff2) format("woff2"); unicode-range: U+0-5FF, U+1E00-1EFF, U+2000-200B, U+2010-206F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: "cdr notepad"; font-weight: 700; font-display: swap; src: url(../fonts/courier-700.woff2) format("woff2"); unicode-range: U+0-5FF, U+1E00-1EFF, U+2000-200B, U+2010-206F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: "cdr notepad"; font-weight: 400 700; font-display: swap; src: url(../fonts/naskh-ar.woff2) format("woff2"); unicode-range: U+600-6FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
+:root {
+  --cdr-font: "cdr notepad", "Courier New", "Segoe UI", monospace;
+  --cdr-tone: light;
+  --cdr-paper: 249 236 158; --cdr-ink: #20242e; --cdr-pen: #14398f; --cdr-pencil: #55524a; --cdr-red: #a3121f;
+  --cdr-row: 1.5em; --cdr-thumb: rgb(163 18 31 / 0.65);
+  --cdr-alpha: calc(0.82 + var(--cdr-back) * 0.18); /* paper stays paper, also at background 0 */
+}
+#app[data-cdr] { width: min(40vw, 72vh); gap: 0; color: var(--cdr-ink); font-weight: 400; font-size: calc(max(1.72vh, 12px) * var(--cdr-size, 1)); line-height: var(--cdr-row); filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.45)); }
+/* the glued edge the sheets are torn from */
+[data-cdr] .chat-window::before { content: ""; display: block; height: 0.62em; border-radius: 3px 3px 0 0; background: linear-gradient(rgb(255 255 255 / 0.18), transparent 45%), #6d1f24; }
+[data-cdr] .chat-messages { max-height: calc(var(--cdr-row) * 12); }
+[data-cdr] .chat-messages:not(:empty) {
+  background:
+    linear-gradient(90deg, transparent 2.55em, rgb(196 60 66 / 0.55) 2.55em, rgb(196 60 66 / 0.55) calc(2.55em + 1px), transparent calc(2.55em + 1px), transparent calc(2.55em + 4px), rgb(196 60 66 / 0.55) calc(2.55em + 4px), rgb(196 60 66 / 0.55) calc(2.55em + 5px), transparent calc(2.55em + 5px)) local,
+    rgb(var(--cdr-paper) / var(--cdr-alpha));
+}
+/* every message brings its own lines, so they fit the words whatever stands above */
+[data-cdr] .msg { padding: 0 0.9em 0 3.2em; background: repeating-linear-gradient(transparent 0, transparent calc(var(--cdr-row) - 1px), rgb(66 110 170 / 0.34) calc(var(--cdr-row) - 1px), rgb(66 110 170 / 0.34) var(--cdr-row)); }
+[data-cdr] .cdr-who { color: var(--cdr-ink); }
+[data-cdr] .cdr-chat .cdr-who::after, [data-cdr] .cdr-ooc .cdr-who::after, [data-cdr] .cdr-system .cdr-who::after, [data-cdr] .cdr-error .cdr-who::after { content: ": "; }
+
+/* signs in the margin, left of the red line, for every direction */
+[data-cdr] .cdr::before { position: absolute; left: 0; width: 2.45em; text-align: center; font-weight: 700; direction: ltr; }
+[data-cdr] .cdr-me, [data-cdr] .cdr-me .cdr-who { color: var(--cdr-pen); }
+[data-cdr] .cdr-me::before { content: "*"; } [data-cdr] .cdr-me .cdr-who::after { content: " "; }
+[data-cdr] .cdr-do { color: var(--cdr-pen); }
+[data-cdr] .cdr-do::before { content: "\00bb"; }
+[data-cdr] .cdr-do .cdr-who { color: var(--cdr-pen); font-weight: 400; } [data-cdr] .cdr-do .cdr-who::before { content: "\2002("; } [data-cdr] .cdr-do .cdr-who::after { content: ")"; }
+[data-cdr] .cdr-ooc, [data-cdr] .cdr-ooc .cdr-who, [data-cdr] .cdr-join, [data-cdr] .cdr-print { color: var(--cdr-pencil); }
+[data-cdr] .cdr-ooc::before { content: "ooc"; font-size: 0.86em; width: 2.85em; font-weight: 400; }
+[data-cdr] .cdr-join::before { content: "+"; font-weight: 400; }
+[data-cdr] .cdr-system::before { content: "#"; }
+[data-cdr] .cdr-error::before { content: "!"; color: var(--cdr-red); }
+[data-cdr] .cdr-error, [data-cdr] .cdr-error .cdr-who { color: var(--cdr-red); font-weight: 700; }
+/* an announcement is a stamp across the lines */
+[data-cdr] .msg[data-kind="announce"] { margin: calc(var(--cdr-row) / 2) 0.9em calc(var(--cdr-row) / 2) 3.2em; padding: calc(var(--cdr-row) / 2 - 0.18em) 0.7em; border: 0.18em solid var(--cdr-red); border-radius: 0.3em; color: var(--cdr-red); background: rgb(var(--cdr-paper) / 0.75); transform: rotate(-0.7deg); }
+[data-cdr] .msg[data-kind="announce"].cdr-in { animation: none; }
+[data-cdr] .cdr-announce { font-weight: 700; }
+[data-cdr] .msg[data-kind="other"] { margin: 0 0.9em 0 3.2em; padding: 0.3em 0.6em; background: rgb(28 30 36 / 0.92); }
+
+/* the line you write is a slip of white paper under the pad */
+[data-cdr] .chat-input > .input { gap: 0.6em; padding: 0.45em 0.9em; background: #fdfcf6; border-top: 1px dashed rgb(32 36 46 / 0.4); }
+[data-cdr] .prefix, [data-cdr] textarea { line-height: 1.5; }
+[data-cdr] .prefix { color: var(--cdr-red) !important; }
+[data-cdr] textarea { height: 1.5em; max-height: 7.5em; caret-color: var(--cdr-red); }
+[data-cdr] .suggestions { margin-top: 0.5em; background: #fdfcf6; }
+[data-cdr-place^="bottom"] [data-cdr] .suggestions { margin: 0; }
+[data-cdr] .suggestion { padding: 0.25em 0.9em; }
+[data-cdr] .suggestion + .suggestion { border-top: 1px solid rgb(66 110 170 / 0.34); }
+[data-cdr] .suggestion p > span:first-child { font-weight: 700; }
+[data-cdr] .param { margin-left: 0.4em; color: var(--cdr-pen); }
+[data-cdr] .disabled { opacity: 0.72; }
+[data-cdr] .help { color: var(--cdr-pencil); }
+[data-cdr] .chat-hide-state { display: inline-block; padding: 0 0.9em; background: #fdfcf6; }
+
+.color-0, .gameColor-w { color: inherit; } .color-1, .gameColor-r { color: #a3121f; } .color-2, .gameColor-g { color: #2d6410; } .color-3, .gameColor-y { color: #7a4b00; } .color-4 { color: #14398f; } .color-5, .gameColor-b { color: #0b5a78; } .color-6 { color: #6a2a94; } .color-8 { color: #8c0f0f; } .color-9 { color: #9c1158; }
+/* the same codes in the dark box around a template from another script */
+.msg[data-kind="other"] .color-0, .msg[data-kind="other"] .gameColor-w { color: #fff; } .msg[data-kind="other"] .color-1, .msg[data-kind="other"] .gameColor-r { color: #ff8a80; } .msg[data-kind="other"] .color-2, .msg[data-kind="other"] .gameColor-g { color: #9df58c; } .msg[data-kind="other"] .color-3, .msg[data-kind="other"] .gameColor-y { color: #ffe45c; } .msg[data-kind="other"] .color-4 { color: #8db8ff; } .msg[data-kind="other"] .color-5, .msg[data-kind="other"] .gameColor-b { color: #7ce9ff; } .msg[data-kind="other"] .color-6 { color: #dcb0ff; } .msg[data-kind="other"] .color-8 { color: #ff7d6e; } .msg[data-kind="other"] .color-9 { color: #ff95c8; }

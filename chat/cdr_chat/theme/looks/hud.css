@@ -1,0 +1,66 @@
+/* hud: the look of our free HUD (cdr_hud): dark plates, teal, round gauges. */
+@font-face { font-family: "cdr hud"; font-weight: 500 700; font-display: swap; src: url(../fonts/figtree.woff2) format("woff2"); unicode-range: U+0-5FF, U+1E00-1EFF, U+2000-200B, U+2010-206F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: "cdr hud"; font-weight: 500 700; font-display: swap; src: url(../fonts/vazirmatn-ar.woff2) format("woff2"); unicode-range: U+600-6FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
+:root {
+  --cdr-font: "cdr hud", "Segoe UI", Tahoma, sans-serif;
+  --cdr-tone: dark;             /* dark = light text on dark, light = dark text on light */
+  --cdr-accent: #4fd1c5; --cdr-name: #8ce8de; --cdr-text: #f3f5f8; --cdr-soft: #d3d9e2; --cdr-warm: #f9bd55; --cdr-red: #ff8080;
+  --cdr-plate: rgb(14 16 22 / var(--cdr-back)); --cdr-line: rgb(255 255 255 / calc(var(--cdr-back) * 0.13)); --cdr-thumb: rgb(79 209 197 / 0.75);
+  --cdr-fade: linear-gradient(transparent 0.4em, #000 1.6em);
+  --cdr-shade: 0 0 2px rgb(0 0 0 / 0.9), 0 1px 3px rgb(0 0 0 / 0.75), 0 0 5px rgb(0 0 0 / calc(1 - var(--cdr-back)));
+}
+#app[data-cdr] { color: var(--cdr-text); font-weight: 500; text-shadow: var(--cdr-shade); }
+[data-cdr] .chat-messages:not(:empty) { padding: 0.55em 0; border-radius: 1em; background: var(--cdr-plate); box-shadow: inset 0 0 0 1px var(--cdr-line); }
+[data-cdr] .msg { padding: 0.2em 1em 0.2em 0; padding-inline: 2.9em 1em; }
+
+/* the gauge in front of a line */
+[data-cdr] .cdr { --cdr-ring: var(--cdr-accent); }
+[data-cdr] .cdr::before { content: ""; position: absolute; inset-inline-start: 1.25em; top: 0.8em; width: 0.36em; height: 0.36em; border-radius: 50%; background: var(--cdr-ring); }
+[data-cdr] .cdr-do { --cdr-ring: var(--cdr-warm); }
+[data-cdr] .cdr-ooc, [data-cdr] .cdr-join, [data-cdr] .cdr-system, [data-cdr] .cdr-plain, [data-cdr] .cdr-print { --cdr-ring: var(--cdr-soft); }
+[data-cdr] .cdr-error { --cdr-ring: var(--cdr-red); }
+[data-cdr] .cdr-me::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5v7M8.5 6.5v6M15.5 6.5v6M19 9.5v5a6.5 6.5 0 0 1-6.5 6.5c-3 0-4.4-1.500-6-4L4 12.500c1.500-1.200 3-.6 4.500 1.500'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-do::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 12C5 7.500 8.300 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.800 6.500-9.500 6.500S5 16.500 2.500 12z'/%3E%3Ccircle cx='12' cy='12' r='2.600'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-ooc::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5C6.500 9 6.500 15 9 19M15 5c2.500 4 2.500 10 0 14'/%3E%3Cpath d='M12 12h.01' stroke-width='3.400'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-announce::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3.500L15 18.500v-13L7.500 10zM18.500 9.500c1.200 1.500 1.200 3.500 0 5M8 14.500l1 5'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-system::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11v6'/%3E%3Cpath d='M12 7h.01' stroke-width='3.400'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-error::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.500V13'/%3E%3Cpath d='M12 17.300h.01' stroke-width='3.400'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-join::after { content: ""; --cdr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 7l5 5-5 5'/%3E%3C/svg%3E"); }
+[data-cdr] .cdr-me::before, [data-cdr] .cdr-do::before, [data-cdr] .cdr-ooc::before, [data-cdr] .cdr-announce::before, [data-cdr] .cdr-system::before, [data-cdr] .cdr-error::before, [data-cdr] .cdr-join::before {
+  box-sizing: border-box; inset-inline-start: 0.7em; top: 0.2em; width: 1.5em; height: 1.5em; background: rgb(14 16 22 / 0.78); border: 0.13em solid var(--cdr-ring);
+}
+[data-cdr] .cdr[class*="cdr-"]::after { position: absolute; inset-inline-start: 0.98em; top: 0.48em; width: 0.94em; height: 0.94em; background: var(--cdr-ring); -webkit-mask: var(--cdr-icon) center / contain no-repeat; mask: var(--cdr-icon) center / contain no-repeat; }
+[data-cdr] .msg[dir="rtl"] .cdr-join::after, [data-cdr] .msg[dir="rtl"] .cdr-announce::after { transform: scaleX(-1); }
+
+[data-cdr] .cdr-who { color: var(--cdr-name); margin-inline-end: 0.5em; }
+[data-cdr] .cdr-me .cdr-who { margin-inline-end: 0.3em; }
+[data-cdr] .cdr-me .cdr-txt { color: #c9f5f0; }
+[data-cdr] .cdr-do .cdr-txt { color: #ffe3b0; }
+[data-cdr] .cdr-do .cdr-who { margin-inline: 0.5em 0; color: var(--cdr-warm); font-weight: 500; font-size: 0.86em; }
+[data-cdr] .cdr-ooc, [data-cdr] .cdr-join, [data-cdr] .cdr-print { color: var(--cdr-soft); }
+[data-cdr] .cdr-ooc .cdr-who { color: var(--cdr-text); }
+[data-cdr] .cdr-ooc .cdr-who::before { content: "OOC"; margin-inline-end: 0.5em; padding: 0.1em 0.45em; border-radius: 1em; font-size: 0.72em; letter-spacing: 0.03em; vertical-align: 0.1em; background: rgb(195 202 213 / 0.22); }
+[data-cdr] .cdr-system .cdr-who { color: var(--cdr-text); }
+[data-cdr] .cdr-error, [data-cdr] .cdr-error .cdr-who { color: #ffc9c9; }
+[data-cdr] .msg[data-kind="announce"] { margin: 0.35em 0.6em; padding-block: 0.5em; padding-inline: 2.7em 0.8em; border-radius: 0.8em; background: rgb(11 74 70 / calc(0.55 + var(--cdr-back) * 0.4)); box-shadow: inset 0 0 0 1px rgb(79 209 197 / 0.6); }
+[data-cdr] .msg[data-kind="announce"] .cdr::before { top: 0.5em; inset-inline-start: 0.6em; }
+[data-cdr] .msg[data-kind="announce"] .cdr::after { top: 0.78em; inset-inline-start: 0.88em; }
+[data-cdr] .cdr-announce .cdr-who { display: none; }
+[data-cdr] .cdr-announce { font-weight: 600; }
+[data-cdr] .msg[data-kind="error"] { margin: 0.2em 0.6em; padding-inline: 2.3em 0.8em; border-radius: 0.8em; background: rgb(110 20 20 / calc(0.45 + var(--cdr-back) * 0.35)); }
+[data-cdr] .msg[data-kind="error"] .cdr::before { inset-inline-start: 0.35em; }
+[data-cdr] .msg[data-kind="error"] .cdr::after { inset-inline-start: 0.63em; }
+[data-cdr] .msg[data-kind="other"] { margin: 0.2em 0.6em; padding: 0.4em 0.7em; border-radius: 0.8em; background: rgb(14 16 22 / 0.55); }
+
+[data-cdr] .chat-input > .input { gap: 0.6em; padding: 0.6em 1em; border-radius: 1em; background: rgb(14 16 22 / calc(0.72 + var(--cdr-back) * 0.23)); box-shadow: inset 0 0 0 1px rgb(79 209 197 / 0.6); }
+[data-cdr] textarea { caret-color: var(--cdr-accent); }
+[data-cdr] .suggestions { margin-top: 0.5em; padding: 0.4em 0; border-radius: 1em; background: rgb(14 16 22 / calc(0.72 + var(--cdr-back) * 0.23)); box-shadow: inset 0 0 0 1px var(--cdr-line); }
+[data-cdr-place^="bottom"] [data-cdr] .suggestions { margin: 0; background: rgb(14 16 22 / 0.97); } /* lies over the messages */
+[data-cdr] .suggestion { padding: 0.25em 1em; }
+[data-cdr] .suggestion p > span:first-child { color: var(--cdr-name); font-weight: 700; }
+[data-cdr] .param { margin-left: 0.3em; }
+[data-cdr] .help { color: var(--cdr-soft); }
+[data-cdr] .chat-hide-state { display: inline-block; padding: 0.3em 0.9em; border-radius: 1em; background: rgb(14 16 22 / 0.8); color: var(--cdr-name); }
+
+/* colour codes */
+.color-0, .gameColor-w { color: #fff; } .color-1, .gameColor-r { color: #ff9494; } .color-2, .gameColor-g { color: #9be27a; } .color-3, .gameColor-y { color: #ffd166; } .color-4 { color: #7db4ff; } .color-5, .gameColor-b { color: #6fd9f2; } .color-6 { color: #d3a6ff; } .color-8 { color: #ff9a8c; } .color-9 { color: #ff8fc4; }

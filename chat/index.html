@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free FiveM chat theme for Qbox, QBCore and ESX: try it in your browser</title>
+<meta name="description" content="Try the free FiveM chat theme for Qbox, QBCore and ESX: three looks, /me, /do, /ooc, /announce and right-to-left Arabic.">
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/chat/"><link rel="icon" href="../icon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cedar Scripts"><meta property="og:title" content="Free FiveM chat theme for Qbox, QBCore and ESX: try it in your browser"><meta property="og:description" content="Try the free FiveM chat theme for Qbox, QBCore and ESX: three looks, /me, /do, /ooc, /announce and right-to-left Arabic."><meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/chat/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/chat/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "demo"; font-weight: 500 700; src: url(cdr_chat/theme/fonts/figtree.woff2) format("woff2"); }
+@font-face { font-family: "demo"; font-weight: 500 700; src: url(cdr_chat/theme/fonts/vazirmatn-ar.woff2) format("woff2"); unicode-range: U+600-6FF, U+FB50-FDFF, U+FE70-FEFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #10131c; font-family: "demo", "Segoe UI", sans-serif; font-weight: 500; }
+.scene { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the bare structure of the chat; everything you see of it comes from the theme */
+.hidden { opacity: 0; } .suggestions { list-style: none; }
+.chat-input > .input { display: flex; } textarea { flex: 1; min-width: 0; background: none; outline: none; overflow: hidden; }
+.dock { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; padding: 0.9rem 1.4rem; background: #10131c; color: #e9edf3; font-size: 0.95rem; }
+.dock h1 { font-size: 1.05rem; font-weight: 700; } .dock h1 small { display: block; font-size: 0.85rem; font-weight: 500; color: #aeb7c5; }
+fieldset { display: flex; align-items: center; gap: 0.3rem; border: 0; } legend { float: left; padding-inline-end: 0.5rem; color: #aeb7c5; }
+fieldset label { position: relative; cursor: pointer; } fieldset input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+fieldset span { display: block; padding: 0.4rem 0.8rem; border-radius: 0.6rem; } fieldset input:checked + span { background: #4fd1c5; color: #07211f; font-weight: 700; } fieldset input:hover:not(:checked) + span { background: #262c3a; } fieldset input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+select, .dock button, .dock a { min-height: 2.2rem; padding: 0.35rem 0.8rem; border: 0; border-radius: 0.6rem; background: #262c3a; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
+.dock button { background: #e9edf3; color: #10131c; font-weight: 700; } .dock a { margin-inline-start: auto; line-height: 1.5rem; } .dock :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) { #app[data-cdr] { width: calc(100vw - 3.2vh) !important; } .dock { gap: 0.6rem 0.9rem; padding: 0.8rem 1rem; font-size: 0.9rem; } .dock h1 { width: 100%; } .dock h1 small { font-size: 0.8rem; } [data-cdr-place^="bottom"] #app[data-cdr] { bottom: 19rem; } }
+</style>
+</head>
+<body>
+<img class="scene" src="night.svg" alt="">
+<div id="app"><div id="app"><div class="chat-window"><div class="chat-messages"></div></div><div class="chat-input"><div class="input" style="display: none"><span class="prefix any">&#10148;</span><textarea rows="1" spellcheck="false" aria-label="Chat message"></textarea></div><div class="suggestions-wrap" style="display: none"><ul class="suggestions"></ul></div></div></div></div>
+<form class="dock" onsubmit="return false">
+  <h1>cdr_chat<small>Free FiveM chat theme for Qbox, QBCore and ESX</small></h1>
+  <button type="button" id="write">Write (T)</button>
+  <fieldset id="looks"><legend>Look</legend><label><input type="radio" name="look" value="hud" checked><span>hud</span></label><label><input type="radio" name="look" value="captions"><span>captions</span></label><label><input type="radio" name="look" value="notepad"><span>notepad</span></label></fieldset>
+  <fieldset id="scenes"><legend>Scene</legend><label><input type="radio" name="scene" value="night" checked><span>night</span></label><label><input type="radio" name="scene" value="beach"><span>beach</span></label></fieldset>
+  <label>Language <select id="lang"><option value="en">English</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt-br">Português (BR)</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="nl">Nederlands</option></select></label>
+  <a href="https://github.com/z27mohammed/cdr_chat">Download on GitHub</a><a href="https://z27mohammed.github.io/cedar-demos/" style="margin-inline-start:0">All demos</a>
+</form>
+<script src="demo.js"></script>
+</body>
+</html>

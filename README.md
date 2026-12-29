@@ -10,6 +10,7 @@ Try our FiveM scripts without installing anything.
 | **[Excavation](https://z27mohammed.github.io/cedar-demos/excavation/)** | dig, brush and restore finds of 2 collections | [shop](https://cedarscripts.gumroad.com/l/cdr-excavation), [docs](https://github.com/z27mohammed/cdr_excavation-docs) |
 | **[Paparazzi](https://z27mohammed.github.io/cedar-demos/paparazzi/)** | camera, tips board and gallery with 2 celebrities | [shop](https://cedarscripts.gumroad.com/l/cdr-paparazzi), [docs](https://github.com/z27mohammed/cdr_paparazzi-docs) |
 | **[Busking Pro](https://z27mohammed.github.io/cedar-demos/busking/)** | 2 of the 6 songs | [shop](https://cedarscripts.gumroad.com/l/cdr-busking-pro), [docs](https://github.com/z27mohammed/cdr_busking_pro-docs) |
+| **[cdr_chat](https://z27mohammed.github.io/cedar-demos/chat/)** | write in the chat, switch the three looks | [free, source here](https://github.com/z27mohammed/cdr_chat) |
 | **[cdr_pocket](https://z27mohammed.github.io/cedar-demos/pocket/)** | play it on a phone, your scores stay in your browser | [free, source here](https://github.com/z27mohammed/cdr_pocket) |
 | **[cdr_skyline](https://z27mohammed.github.io/cedar-demos/skyline/)** | play the arcade game, your scores stay in your browser | [free, source here](https://github.com/z27mohammed/cdr_skyline) |
 | **[cdr_fireworks](https://z27mohammed.github.io/cedar-demos/fireworks/)** | watch the New Year show, build your own and copy it as text | [free, source here](https://github.com/z27mohammed/cdr_fireworks) |
@@ -17,6 +18,6 @@ Try our FiveM scripts without installing anything.
 
 Every demo is in English, Italian and Arabic.
 
-The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_hud, cdr_loading, cdr_fireworks, cdr_skyline and cdr_pocket are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
+The demos may be played here. Copying or reusing the code or artwork of the paid scripts is not allowed; cdr_hud, cdr_loading, cdr_fireworks, cdr_skyline, cdr_pocket and cdr_chat are MIT. Fonts are under the SIL Open Font License, see the `fonts` folders. The backdrops are drawn for these pages and are not game screenshots.
 
 Support: https://discord.gg/N7MJxzhPAS

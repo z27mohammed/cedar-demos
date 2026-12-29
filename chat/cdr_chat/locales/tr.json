@@ -1,0 +1,20 @@
+{
+  "text": "metin",
+  "text_help": "En fazla %s karakter",
+  "me_help": "Karakterinin ne yaptığını yaz",
+  "do_help": "Başkalarının gördüğünü veya fark ettiğini anlat",
+  "ooc_help": "Karakterin olarak değil, oyuncu olarak konuş",
+  "announce_help": "Sunucudaki herkese bir mesaj",
+  "err_empty": "Komuttan sonra bir şey yaz.",
+  "err_long": "Bu çok uzun. En fazla %s karakter, yukarı ok yazdığını geri getirir.",
+  "err_slow": "Biraz bekle, sonra tekrar gönder.",
+  "err_denied": "Buna iznin yok.",
+  "look_help": "Sohbetin sende nasıl göründüğünü değiştir",
+  "setting": "ayar",
+  "value": "değer",
+  "look_now": "Sohbetin şu an: %s",
+  "look_example": "Bir şeyi değiştirmek için: %s",
+  "look_saved": "Kaydedildi: %s",
+  "look_reset": "Her şey eski haline döndü.",
+  "look_wrong": "Bu olmuyor. Şunlar olur: %s"
+}

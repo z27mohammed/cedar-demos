@@ -1,0 +1,47 @@
+/* captions: like the subtitles of a film. No panel: every message has its own black box, and the colour says what it is. */
+@font-face { font-family: "cdr captions"; font-weight: 500; font-display: swap; src: url(../fonts/barlow-500.woff2) format("woff2"); unicode-range: U+0-5FF, U+1E00-1EFF, U+2000-200B, U+2010-206F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: "cdr captions"; font-weight: 700; font-display: swap; src: url(../fonts/barlow-700.woff2) format("woff2"); unicode-range: U+0-5FF, U+1E00-1EFF, U+2000-200B, U+2010-206F, U+20A0-20CF, U+2100-22FF; }
+@font-face { font-family: "cdr captions"; font-weight: 500 700; font-display: swap; src: url(../fonts/cairo-ar.woff2) format("woff2"); unicode-range: U+600-6FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
+:root {
+  --cdr-font: "cdr captions", "Segoe UI", Tahoma, sans-serif;
+  --cdr-tone: dark;
+  --cdr-yellow: #ffe45c; --cdr-cyan: #7ce9ff; --cdr-green: #9df58c; --cdr-grey: #cfcfcf;
+  --cdr-fade: linear-gradient(transparent, #000 1.5em);
+  --cdr-box: rgb(0 0 0 / calc(0.25 + var(--cdr-back) * 0.75)); --cdr-thumb: rgb(255 228 92 / 0.9);
+}
+#app[data-cdr] { width: min(42vw, 76vh); color: #fff; font-weight: 500; font-size: calc(max(1.9vh, 13px) * var(--cdr-size, 1)); line-height: 1.5; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 5px rgb(0 0 0 / calc(1 - var(--cdr-back))); }
+/* the box is as wide as the words */
+[data-cdr] .msg { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto 0.14em 0; padding: 0.08em 0.5em; background: var(--cdr-box); }
+[data-cdr] .msg[dir="rtl"] { margin-left: auto; margin-right: 0; }
+[data-cdr] .cdr-who { color: var(--cdr-yellow); }
+[data-cdr] .cdr-chat .cdr-who::after, [data-cdr] .cdr-ooc .cdr-who::after, [data-cdr] .cdr-system .cdr-who::after, [data-cdr] .cdr-error .cdr-who::after { content: ": "; }
+
+/* what happens is written in brackets, as subtitles do it */
+[data-cdr] .cdr-me, [data-cdr] .cdr-me .cdr-who { color: var(--cdr-cyan); }
+[data-cdr] .cdr-me::before { content: "["; } [data-cdr] .cdr-me::after { content: "]"; }
+[data-cdr] .cdr-me .cdr-who::after { content: " "; }
+[data-cdr] .cdr-do, [data-cdr] .cdr-do .cdr-who { color: var(--cdr-green); }
+[data-cdr] .cdr-do .cdr-who::before { content: "\2002("; } [data-cdr] .cdr-do .cdr-who::after { content: ")"; }
+[data-cdr] .cdr-do .cdr-who { font-weight: 500; font-size: 0.86em; }
+[data-cdr] .cdr-ooc, [data-cdr] .cdr-ooc .cdr-who, [data-cdr] .cdr-join { color: var(--cdr-grey); }
+[data-cdr] .cdr-ooc::before { content: "(( "; } [data-cdr] .cdr-ooc::after { content: " ))"; }
+[data-cdr] .cdr-join { font-size: 0.88em; }
+[data-cdr] .cdr-system .cdr-who { color: #fff; }
+[data-cdr] .msg[data-kind="announce"] { margin-top: 0.3em; margin-bottom: 0.44em; padding-block: 0.2em; background: var(--cdr-yellow); color: #000; font-weight: 700; text-shadow: none; }
+[data-cdr] .msg[data-kind="error"] { background: #b3140f; }
+[data-cdr] .cdr-error .cdr-who { color: #fff; }
+[data-cdr] .msg[data-kind="other"] { padding-block: 0.3em; }
+
+[data-cdr] .chat-input > .input { gap: 0.5em; padding: 0.35em 0.45em; background: rgb(0 0 0 / 0.88); border-bottom: 0.14em solid var(--cdr-yellow); }
+[data-cdr] .prefix, [data-cdr] textarea { line-height: 1.5; }
+[data-cdr] textarea { height: 1.5em; max-height: 7.5em; caret-color: var(--cdr-yellow); }
+[data-cdr] .suggestions { background: rgb(0 0 0 / 0.88); }
+[data-cdr-place^="bottom"] [data-cdr] .suggestions { background: rgb(0 0 0 / 0.97); } /* lies over the messages */
+[data-cdr] .suggestion { padding: 0.2em 0.45em; }
+[data-cdr] .suggestion + .suggestion { border-top: 1px solid rgb(255 255 255 / 0.16); }
+[data-cdr] .suggestion p > span:first-child { color: var(--cdr-yellow); font-weight: 700; }
+[data-cdr] .param { margin-left: 0.3em; }
+[data-cdr] .help { color: var(--cdr-grey); }
+[data-cdr] .chat-hide-state { display: inline-block; padding: 0.13em 0.45em; background: #000; }
+
+.color-0, .gameColor-w { color: #fff; } .color-1, .gameColor-r { color: #ff8a80; } .color-2, .gameColor-g { color: #9df58c; } .color-3, .gameColor-y { color: #ffe45c; } .color-4 { color: #8db8ff; } .color-5, .gameColor-b { color: #7ce9ff; } .color-6 { color: #dcb0ff; } .color-8 { color: #ff7d6e; } .color-9 { color: #ff95c8; }

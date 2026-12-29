@@ -1,0 +1,71 @@
+/* Layout for every look. The names .chat-window, .chat-messages, .msg, .chat-input, .prefix, .suggestion ... belong to FiveM's chat.
+   Ours: .cdr (one message), .cdr-who, .cdr-txt, and .cdr-chat .cdr-plain .cdr-me .cdr-do .cdr-ooc .cdr-announce .cdr-system .cdr-error .cdr-join .cdr-print, .cdr-time
+   --cdr-size and --cdr-back (0 to 1) come from the player's settings. FiveM shows this in Chromium 103: nothing newer, please. */
+#app[data-cdr] { /* #app: the chat sets its font and colour with this id */
+  position: fixed; z-index: 1;
+  display: flex; flex-direction: column; gap: 0.5em;
+  width: min(38vw, 68vh);
+  font-size: calc(max(1.7vh, 12px) * var(--cdr-size, 1)); line-height: 1.45;
+  font-family: var(--cdr-font, sans-serif);
+}
+[data-cdr] * { font-family: inherit; }
+[data-cdr-place^="top"] [data-cdr] { top: 2vh; }
+[data-cdr-place^="bottom"] [data-cdr] { bottom: 25vh; } /* above the minimap */
+[data-cdr-place$="left"] [data-cdr] { left: 1.6vh; }
+[data-cdr-place$="right"] [data-cdr] { right: 1.6vh; }
+
+/* ---------- messages ---------- */
+[data-cdr] .chat-window {
+  position: relative; top: auto; left: auto; width: 100% !important; height: auto !important; max-width: none;
+  background: none !important; will-change: opacity; transition: opacity 0.12s;
+}
+[data-cdr] .chat-window.hidden { opacity: 0; transition: opacity 0.5s; }
+[data-cdr] .chat-messages {
+  height: auto; max-height: 30vh; margin: 0; font-size: 1em;
+  overflow-x: hidden; overflow-y: auto; overflow-anchor: none;
+  scrollbar-width: thin; scrollbar-color: transparent transparent;
+}
+[data-cdr] .chat-messages::-webkit-scrollbar { width: 0.45em; }
+[data-cdr] .chat-messages::-webkit-scrollbar-track { background: transparent; }
+[data-cdr] .chat-messages::-webkit-scrollbar-thumb { background: transparent; border-radius: 1em; }
+[data-cdr-open] [data-cdr] .chat-messages { scrollbar-color: var(--cdr-thumb, #888) transparent; }
+[data-cdr-open] [data-cdr] .chat-messages::-webkit-scrollbar-thumb { background: var(--cdr-thumb, #888); }
+
+[data-cdr-more] [data-cdr] .chat-messages { -webkit-mask: var(--cdr-fade); mask: var(--cdr-fade); } /* there is more above */
+
+[data-cdr] .msg { position: relative; margin: 0; text-indent: 0; text-align: start; overflow: hidden; overflow-wrap: anywhere; }
+[data-cdr] .msg pre, [data-cdr] .cdr-print .cdr-txt { white-space: pre-wrap; }
+[data-cdr] .cdr, [data-cdr] .cdr-who, [data-cdr] .cdr-txt { display: inline; }
+[data-cdr] .cdr-who { unicode-bidi: isolate; font-weight: 700; }
+/* a name the player chose: its own direction, whatever the line does */
+[data-cdr] .cdr-time { display: none; }
+[data-cdr-time] [data-cdr] .cdr-time { display: inline; margin-inline-end: 0.55em; font-size: 0.82em; font-style: normal; font-variant-numeric: tabular-nums; unicode-bidi: isolate; opacity: 0.75; }
+[data-cdr] .cdr-time::before { content: attr(data-t); }
+/* lines with a ground of their own: codes from outside do not count there */
+[data-cdr] .cdr-announce [class*="olor-"], [data-cdr] .cdr-error [class*="olor-"] { color: inherit; }
+/* a template another script brought: white on dark, as in the chat it was made for */
+[data-cdr] .msg[data-kind="other"] { color: #fff; }
+
+@keyframes cdr-in { from { opacity: 0; transform: translateY(0.4em); } }
+[data-cdr] .msg.cdr-in { animation: cdr-in 0.16s ease-out; }
+[data-cdr-calm] [data-cdr] .msg.cdr-in { animation: none; }
+[data-cdr-calm] [data-cdr] .chat-window, [data-cdr-calm] [data-cdr] .chat-window.hidden { transition: none; }
+
+/* ---------- input line ---------- */
+[data-cdr] .chat-input { position: relative; top: auto; left: auto; width: 100%; max-width: none; font-size: 1em; }
+[data-cdr] .chat-input > .input { box-sizing: border-box; align-items: flex-start; background: none; }
+[data-cdr] .prefix { flex: none; height: auto; padding: 0; font-size: 1em; line-height: 1.45; font-weight: 700; text-transform: none; }
+[data-cdr] .prefix[data-cdr-plain] { font-size: 0; } /* the arrow of the chat is in no font of ours */
+[data-cdr] .prefix[data-cdr-plain]::before { content: "\203a"; font-size: calc(max(1.7vh, 12px) * var(--cdr-size, 1) * 1.15); }
+[data-cdr] textarea { height: 1.45em; max-height: 7.25em; margin: 0; padding: 0; border: 0; font-size: 1em; line-height: 1.45; color: inherit; text-align: start; overflow-wrap: anywhere; resize: none; }
+[data-cdr] .chat-hide-state { margin: 0.4em 0 0; font-size: 0.85em; text-transform: none; }
+
+/* ---------- suggestions ---------- */
+[data-cdr] .suggestions { width: 100%; padding: 0; font-size: 1em; color: inherit; background: none; }
+[data-cdr] .suggestion { margin: 0; }
+[data-cdr] .suggestion p { direction: ltr; text-align: left; overflow-wrap: anywhere; }
+[data-cdr] .suggestion .param { unicode-bidi: isolate; }
+[data-cdr] .help { display: block; font-size: 0.86em; color: inherit; unicode-bidi: plaintext; text-align: start; }
+[data-cdr] .help:not(:empty) { min-height: 0; }
+[data-cdr] .disabled { color: inherit; opacity: 0.6; }
+[data-cdr-place^="bottom"] [data-cdr] .suggestions-wrap { position: absolute; bottom: calc(100% + 0.5em); left: 0; right: 0; }

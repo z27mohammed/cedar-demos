@@ -1,0 +1,20 @@
+{
+  "text": "tekst",
+  "text_help": "Najwyżej %s znaków",
+  "me_help": "Napisz, co robi twoja postać",
+  "do_help": "Opisz, co inni widzą lub zauważają",
+  "ooc_help": "Mów jako gracz, nie jako postać",
+  "announce_help": "Wiadomość do wszystkich na serwerze",
+  "err_empty": "Napisz coś po komendzie.",
+  "err_long": "To za długie. Najwyżej %s znaków, strzałka w górę przywróci twój tekst.",
+  "err_slow": "Chwila i wyślij jeszcze raz.",
+  "err_denied": "Nie wolno ci tego zrobić.",
+  "look_help": "Zmień wygląd czatu u siebie",
+  "setting": "ustawienie",
+  "value": "wartość",
+  "look_now": "Twój czat teraz: %s",
+  "look_example": "Aby coś zmienić: %s",
+  "look_saved": "Zapisano: %s",
+  "look_reset": "Wszystko jest znowu jak na początku.",
+  "look_wrong": "Tak się nie da. Możliwe: %s"
+}

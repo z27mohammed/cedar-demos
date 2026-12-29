@@ -1,0 +1,20 @@
+{
+  "text": "texte",
+  "text_help": "%s caractères au maximum",
+  "me_help": "Dis ce que fait ton personnage",
+  "do_help": "Décris ce que les autres voient ou remarquent",
+  "ooc_help": "Parle en tant que joueur, pas en tant que personnage",
+  "announce_help": "Un message à tout le serveur",
+  "err_empty": "Écris quelque chose après la commande.",
+  "err_long": "C'est trop long. %s caractères au maximum, la flèche haut ramène ton texte.",
+  "err_slow": "Un instant, puis renvoie-le.",
+  "err_denied": "Tu n'as pas le droit de faire ça.",
+  "look_help": "Change l'apparence du chat chez toi",
+  "setting": "réglage",
+  "value": "valeur",
+  "look_now": "Ton chat actuel : %s",
+  "look_example": "Pour changer quelque chose : %s",
+  "look_saved": "Enregistré : %s",
+  "look_reset": "Tout est redevenu comme avant.",
+  "look_wrong": "Ça ne marche pas. Possible : %s"
+}

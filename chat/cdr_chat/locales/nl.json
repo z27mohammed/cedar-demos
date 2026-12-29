@@ -1,0 +1,20 @@
+{
+  "text": "tekst",
+  "text_help": "Hooguit %s tekens",
+  "me_help": "Zeg wat je personage doet",
+  "do_help": "Beschrijf wat anderen zien of merken",
+  "ooc_help": "Praat als speler, niet als je personage",
+  "announce_help": "Een bericht aan iedereen op de server",
+  "err_empty": "Schrijf iets achter het commando.",
+  "err_long": "Dat is te lang. Hooguit %s tekens, pijltje omhoog haalt je tekst terug.",
+  "err_slow": "Heel even wachten en dan opnieuw sturen.",
+  "err_denied": "Dat mag jij niet.",
+  "look_help": "Verander hoe de chat er bij jou uitziet",
+  "setting": "instelling",
+  "value": "waarde",
+  "look_now": "Jouw chat nu: %s",
+  "look_example": "Zo verander je iets: %s",
+  "look_saved": "Opgeslagen: %s",
+  "look_reset": "Alles is weer zoals het was.",
+  "look_wrong": "Dat gaat niet. Mogelijk: %s"
+}

@@ -1,0 +1,20 @@
+{
+  "text": "texto",
+  "text_help": "Hasta %s caracteres",
+  "me_help": "Cuenta lo que hace tu personaje",
+  "do_help": "Describe lo que otros ven o notan",
+  "ooc_help": "Habla como jugador, no como tu personaje",
+  "announce_help": "Un mensaje para todo el servidor",
+  "err_empty": "Escribe algo después del comando.",
+  "err_long": "Es demasiado largo. Máximo %s caracteres, la flecha arriba recupera tu texto.",
+  "err_slow": "Un momento y envíalo otra vez.",
+  "err_denied": "No tienes permiso para eso.",
+  "look_help": "Cambia cómo ves el chat",
+  "setting": "ajuste",
+  "value": "valor",
+  "look_now": "Tu chat ahora: %s",
+  "look_example": "Para cambiar algo: %s",
+  "look_saved": "Guardado: %s",
+  "look_reset": "Todo vuelve a estar como al principio.",
+  "look_wrong": "Así no funciona. Posible: %s"
+}

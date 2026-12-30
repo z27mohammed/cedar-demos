@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free FiveM chess script for Qbox, QBCore and ESX: play it in your browser</title>
+<link rel="canonical" href="https://z27mohammed.github.io/cedar-demos/chess/"><link rel="icon" href="../icon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cedar Scripts"><meta property="og:title" content="Free FiveM chess script for Qbox, QBCore and ESX: play it in your browser"><meta property="og:description" content="Play chess against the computer on the real board of the free FiveM chess script for Qbox, QBCore and ESX, or watch two players."><meta property="og:url" content="https://z27mohammed.github.io/cedar-demos/chess/">
+<meta property="og:image" content="https://z27mohammed.github.io/cedar-demos/chess/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Play chess against the computer on the real board of the free FiveM chess script for Qbox, QBCore and ESX, or watch two players.">
+
+<link rel="stylesheet" href="cdr_chess/web/style.css">
+<style>
+:root { --bar: 64px; font-size: min(calc(100vw / 122), calc((100vh - var(--bar)) / 72)); }
+html, body { background: #2a262e; }
+body { background: url(square.svg) center / cover no-repeat fixed; }
+.stage { position: fixed; inset: 0 0 var(--bar) 0; }
+.bar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: center; gap: 10px; padding: 0 18px; background: #0a2a2f; color: #f3e7cd; font-size: 16px; }
+.bar h1 { margin-inline-end: auto; font-size: 19px; font-weight: 700; line-height: 1.15; } .bar h1 small { display: block; font-size: 15px; font-weight: 500; color: #a9c6c4; }
+.bar button, .bar select, .bar a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 0; border-radius: 6px; background: #1d5a61; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.bar .main { background: #dcae55; color: #2a1e05; } .bar :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.stage .hint { bottom: 2rem; }
+@media (max-width: 900px) and (orientation: portrait) {
+  :root { --bar: 116px; font-size: min(calc(100vw / 70.4), calc((100vh - var(--bar)) / 140)); }
+  .set { flex-direction: column; width: 69rem; height: auto; } .hinge { display: none; } .tray { border-radius: 1.4rem 1.4rem 0 0; } .lid { height: 57rem; gap: 1.4rem; padding: 1.4rem 2.4rem 2rem; }
+  .status { font-size: 3rem; } .tool { width: 6rem; height: 6rem; } .icon { width: 3.6rem; height: 3.6rem; } header { height: 6rem; } .side { height: 10rem; } .person h2 { font-size: 2.9rem; } .about { font-size: 2.3rem; min-height: 2.8rem; } .quiet { font-size: 2.5rem; } h3 { font-size: 2.8rem; } .key, footer .key { min-height: 6.4rem; font-size: 2.7rem; } .moves li { height: 3.8rem; font-size: 2.7rem; } .moves b { font-size: 2.3rem; } .san { width: 22rem; } table { font-size: 2.4rem; } th { font-size: 2.1rem; }
+  .bar { flex-wrap: wrap; align-content: center; gap: 6px 8px; padding: 6px 12px; } .bar h1 { width: 100%; font-size: 16px; } .bar h1 small { display: inline; margin-inline-start: 8px; font-size: 14px; } .bar button, .bar select, .bar a { min-height: 44px; padding: 4px 10px; font-size: 15px; } .bar select { max-width: 130px; } .bar h1 { width: auto; } .bar h1 small { display: none; } .bar a { order: 1; min-height: 40px; } .bar::before { content: ''; order: 2; flex-basis: 100%; } .bar button, .bar select { order: 3; } .bar #watch { flex: 1; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="stage"></div>
+<form class="bar" onsubmit="return false">
+  <h1>cdr_chess<small>Free FiveM chess for Qbox, QBCore and ESX</small></h1>
+  <button type="button" class="main" id="play">Play</button>
+  <button type="button" id="watch">Watch two players</button>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt-br">Português (BR)</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="nl">Nederlands</option></select>
+  <a href="https://github.com/z27mohammed/cdr_chess">GitHub</a><a href="https://z27mohammed.github.io/cedar-demos/">All demos</a>
+</form>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
